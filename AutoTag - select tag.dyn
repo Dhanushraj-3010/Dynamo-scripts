@@ -1,0 +1,424 @@
+{
+  "Uuid": "4d995b00f42746cd845a2ea42070fc75",
+  "IsCustomNode": false,
+  "Description": "Four-zone existing tag alignment with real leaders, bounded lanes and dry-run report. Apply=False by default.",
+  "Name": "AutoTag V3 - Selected Tags",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementsSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [],
+      "Id": "385b61209be94f14822c50d72d0cbbe0",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c16249db979c4b43bf882604e7c20719",
+          "Name": "Element",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Select multiple model elements from the document."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "5249253616d348fb9b535cff337ec385",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "6762c6afce9647409005087251a7e331",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "5eb456a8ea2148ecbf7a418e3c97f01c",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a7f09b2befc748bd999f1def3347d289",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number",
+      "InputValue": 1.5
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "31508551efa5461c87577969d8d8000f",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "7c35fe59d47340d4b13305eecc8d3057",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number",
+      "InputValue": 8.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.DoubleInput, CoreNodeModels",
+      "NumberType": "Double",
+      "Id": "2f3f4e260b484e4bab61238f695d3d5a",
+      "NodeType": "NumberInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "e5b4e3a4c925420e96be64cf63971115",
+          "Name": "",
+          "Description": "Double",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a number",
+      "InputValue": 4.0
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "Id": "c20fed8488c143e99449858f790aa7e9",
+      "NodeType": "BooleanInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "30ed599a9c26469f8bfe115517c1f412",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Enables selection between True and False",
+      "InputValue": false
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# AutoTag Alignment V3 - existing IndependentTags, Revit 2024 / Dynamo CPython3\n# IN[0] selection (or unused Boolean in All Tags graph)\n# IN[1] All Tags mode (fixed per graph)\n# IN[2] tag clearance, paper mm; IN[3] perimeter offset, paper mm\n# IN[4] maximum lanes per side; IN[5] APPLY (False = plan/report only)\n# The layout engine uses view coordinates in paper millimetres.\nimport math\nimport traceback\n\nEPS = 1e-6\nSIDES = ('Left', 'Right', 'Top', 'Bottom')\n\ndef box_at(r, x, y):\n    l, rr, b, t = r['ext']\n    return (x-l, x+rr, y-b, y+t)\n\ndef overlaps(a,b,gap):\n    return not (a[1]+gap<=b[0]+EPS or b[1]+gap<=a[0]+EPS or a[3]+gap<=b[2]+EPS or b[3]+gap<=a[2]+EPS)\n\ndef nearest_free(low, high, desired, blocks):\n    if low > high+EPS: return None\n    intervals = [(low, high)]\n    for a,b in sorted(blocks):\n        if b <= a: continue\n        remaining=[]\n        for l,h in intervals:\n            if b<=l+EPS or a>=h-EPS: remaining.append((l,h)); continue\n            if a>=l: remaining.append((l,min(h,a)))\n            if b<=h: remaining.append((max(l,b),h))\n        intervals=remaining\n        if not intervals: return None\n    return min((max(l,min(h,desired)) for l,h in intervals),key=lambda x:(abs(x-desired),x))\n\ndef plan_layout(records, boundary, occupied, gap, offset, lanes, crop=None):\n    # Each side receives bounded parallel lanes; original tags remain obstacles\n    # until their own replacement position is found. Rejected tags remain in place.\n    xmin,xmax,ymin,ymax=boundary\n    maxl=max(r['ext'][0] for r in records); maxr=max(r['ext'][1] for r in records)\n    maxb=max(r['ext'][2] for r in records); maxt=max(r['ext'][3] for r in records)\n    pitchx=maxl+maxr+gap; pitchy=maxb+maxt+gap\n    # Cap the outward extent even when a family has abnormally large geometry.\n    max_out=60.0\n    counts={s:0 for s in SIDES}; lane_counts={}; placements=[]; rejected=[]\n    def distances(r):\n        x,y=r['anchor']\n        return {'Left':abs(x-xmin),'Right':abs(xmax-x),'Top':abs(ymax-y),'Bottom':abs(y-ymin)}\n    def order(r):\n        d=distances(r); side=min(SIDES,key=lambda s:(d[s],SIDES.index(s))); a=r['anchor']; return (SIDES.index(side),a[1] if side in ('Left','Right') else a[0],d[side],r['id'])\n    occupied=dict(occupied)\n    for r in sorted(records,key=order):\n        key=r['id']; old=occupied.pop(key,None); l,rr,b,t=r['ext']; ax,ay=r['anchor']; d=distances(r)\n        best=None\n        # Prefer the closest building side, then the shortest available route.\n        for side in sorted(SIDES,key=lambda s:(d[s],SIDES.index(s))):\n            vertical=side in ('Left','Right')\n            for lane in range(lanes):\n                if lane_counts.get((side,lane),0)>=40: continue\n                if side=='Left': fixed=xmin-offset-maxr-lane*pitchx\n                elif side=='Right': fixed=xmax+offset+maxl+lane*pitchx\n                elif side=='Top': fixed=ymax+offset+maxb+lane*pitchy\n                else: fixed=ymin-offset-maxt-lane*pitchy\n                if vertical:\n                    if max(xmin-(fixed-l),fixed+rr-xmax)>max_out: continue\n                    low,high=ymin+b,ymax-t; desired=ay\n                    if crop:\n                        if fixed-l<crop[0]-EPS or fixed+rr>crop[1]+EPS: continue\n                        low=max(low,crop[2]+b);high=min(high,crop[3]-t)\n                else:\n                    if max(ymin-(fixed-b),fixed+t-ymax)>max_out: continue\n                    low,high=xmin+l,xmax-rr;desired=ax+max(l+2.0,3.0)\n                    if crop:\n                        if fixed-b<crop[2]-EPS or fixed+t>crop[3]+EPS: continue\n                        low=max(low,crop[0]+l);high=min(high,crop[1]-rr)\n                blocks=[]\n                for ob in occupied.values():\n                    if vertical:\n                        if fixed+rr+gap>ob[0]+EPS and fixed-l-gap<ob[1]-EPS:\n                            blocks.append((ob[2]-gap-t,ob[3]+gap+b))\n                    else:\n                        if fixed+t+gap>ob[2]+EPS and fixed-b-gap<ob[3]-EPS:\n                            blocks.append((ob[0]-gap-rr,ob[1]+gap+l))\n                # Ensure the horizontal shelf extends beyond the tag head box.\n                if not vertical: blocks.append((ax-rr-2.0,ax+l+2.0))\n                free=nearest_free(low,high,desired,blocks)\n                if free is None: continue\n                x,y=(fixed,free) if vertical else (free,fixed)\n                rect=box_at(r,x,y)\n                if rect[0]-2.0<ax<rect[1]+2.0: continue\n                if any(overlaps(rect,o,gap) for o in occupied.values()): continue\n                if not all(math.isfinite(v) for v in (x,y)): continue\n                # From anchor: vertical to elbow, then horizontal to tag.\n                elbow=(ax,y)\n                score=d[side]+lane*max(5.0,gap)+0.25*abs(free-(ay if vertical else ax))\n                # Soft routing preference: penalize perpendicular intersections with\n                # earlier planned leaders. This is not a global crossing solver.\n                for prev in placements:\n                    px,py=prev['head']; ex,ey=prev['elbow']; _,sy=prev['anchor']\n                    if min(ex,px)+EPS<ax<max(ex,px)-EPS and min(ay,y)+EPS<py<max(ay,y)-EPS: score+=1.5\n                    if min(ax,x)+EPS<ex<max(ax,x)-EPS and min(sy,ey)+EPS<y<max(sy,ey)-EPS: score+=1.5\n                item=(score,SIDES.index(side),lane,x,y,side,rect,elbow)\n                if best is None or item[:5]<best[:5]: best=item\n        if best is None:\n            if old is not None: occupied[key]=old\n            rejected.append(key);continue\n        _,_,lane,x,y,side,rect,elbow=best\n        occupied[key]=rect; counts[side]+=1;lane_counts[(side,lane)]=lane_counts.get((side,lane),0)+1\n        placements.append({'id':key,'head':(x,y),'elbow':elbow,'side':side,'lane':lane+1,'rect':rect,'anchor':r['anchor']})\n    return placements,rejected,counts,len(lane_counts)\n\ndef revit_run(inputs):\n    import clr\n    clr.AddReference('RevitAPI')\n    from Autodesk.Revit import DB\n    clr.AddReference('RevitServices')\n    from RevitServices.Persistence import DocumentManager\n    from RevitServices.Transactions import TransactionManager\n    doc=DocumentManager.Instance.CurrentDBDocument; view=doc.ActiveView\n    if view.IsTemplate or view.ViewType not in (DB.ViewType.FloorPlan,DB.ViewType.CeilingPlan,DB.ViewType.EngineeringPlan):\n        raise ValueError('Open the required 2D floor plan or reflected ceiling plan.')\n    all_mode=bool(inputs[1]); gap=float(inputs[2]); offset=float(inputs[3]); lanes_value=float(inputs[4]); apply=bool(inputs[5])\n    if not all(math.isfinite(v) for v in (gap,offset,lanes_value)) or not (0.5<=gap<=10 and 2<=offset<=30 and 1<=lanes_value<=6 and lanes_value==int(lanes_value)):\n        raise ValueError('Clearance 0.5-10 mm, offset 2-30 mm, lanes whole number 1-6.')\n    lanes=int(lanes_value); unit=304.8/max(1,view.Scale)\n    right=view.RightDirection.Normalize(); up=view.UpDirection.Normalize()\n    def uv(p): return (p.DotProduct(right)*unit,p.DotProduct(up)*unit)\n    def xyz_at(p,x,y):\n        a,b=uv(p);return p.Add(right.Multiply((x-a)/unit)).Add(up.Multiply((y-b)/unit))\n    def key(t): return t.Id.ToString()\n    def bbox(bb,transform=None):\n        if bb is None: return None\n        pts=[]\n        for x in (bb.Min.X,bb.Max.X):\n            for y in (bb.Min.Y,bb.Max.Y):\n                for z in (bb.Min.Z,bb.Max.Z):\n                    p=bb.Transform.OfPoint(DB.XYZ(x,y,z))\n                    if transform is not None: p=transform.OfPoint(p)\n                    pts.append(uv(p))\n        return (min(p[0] for p in pts),max(p[0] for p in pts),min(p[1] for p in pts),max(p[1] for p in pts))\n    def model_target(ref):\n        e=doc.GetElement(ref.ElementId); xf=None\n        if isinstance(e,DB.RevitLinkInstance):\n            linked=e.GetLinkDocument()\n            if linked is None: raise ValueError('Link is unloaded')\n            xf=e.GetTotalTransform();e=linked.GetElement(ref.LinkedElementId)\n        if e is None: raise ValueError('Tagged element not found')\n        loc=e.Location;bb=e.get_BoundingBox(None)\n        if isinstance(loc,DB.LocationPoint): p=loc.Point\n        elif isinstance(loc,DB.LocationCurve): p=loc.Curve.Evaluate(0.5,True)\n        elif bb is not None: p=bb.Transform.OfPoint(bb.Min.Add(bb.Max).Multiply(0.5))\n        else: raise ValueError('No reliable tagged element location')\n        return (xf.OfPoint(p) if xf is not None else p),bbox(bb,xf)\n    tags=[t for t in DB.FilteredElementCollector(doc,view.Id).OfClass(DB.IndependentTag).WhereElementIsNotElementType().ToElements() if t.OwnerViewId.Equals(view.Id)]\n    byid={key(t):t for t in tags}\n    if all_mode: selected=set(byid)\n    else:\n        source=UnwrapElement(inputs[0]) if inputs[0] is not None else []\n        if isinstance(source,DB.Element): source=[source]\n        selected={key(t) for t in source if isinstance(t,DB.IndependentTag) and t.Document.Equals(doc) and key(t) in byid}\n    result={'Scope':'All Tags' if all_mode else 'Selected Tags','View':view.Name,'Found':len(selected),'Planned':0,'Moved':0,'Leaders':0,'Already positioned':0,'Unplaced':0,'Skipped':0,'Errors':0}\n    issues=[]; failures=[]\n    def skip(k,msg): issues.append(str(k)+': '+str(msg))\n    def report(status):\n        result['Status']=status;result['Skipped']=len(issues);result['Errors']=len(failures)\n        result['First 30 skip reasons']='\\n'.join(issues[:30]);result['First 20 errors']='\\n'.join(failures[:20]);return result\n    if not selected: return report('No existing independent tags selected/found. Nothing changed.')\n    targets={}; bounds=[]; occupied={}; prepared=[]\n    for k,t in byid.items():\n        try:\n            b=bbox(t.get_BoundingBox(view));\n            if b is not None: occupied[k]=b\n        except Exception: pass\n        try:\n            refs=list(t.GetTaggedReferences())\n            if len(refs)!=1:\n                if k in selected: skip(k,'Multi-reference or missing reference; preserved')\n                continue\n            p,b=model_target(refs[0]); targets[k]=(p,refs[0]);a=uv(p)\n            bounds.append(b if b is not None else (a[0],a[0],a[1],a[1]))\n            if k not in selected: continue\n            if t.Pinned or t.IsOrphaned or not t.GroupId.Equals(DB.ElementId.InvalidElementId): skip(k,'Pinned, orphaned or grouped');continue\n            prepared.append(k)\n        except Exception as ex:\n            if k in selected: skip(k,ex)\n    if not prepared or not bounds: return report('No eligible tags with reliable references.')\n    # The model envelope is from referenced elements, NOT from old tag positions.\n    boundary=(min(b[0] for b in bounds)-2,max(b[1] for b in bounds)+2,min(b[2] for b in bounds)-2,max(b[3] for b in bounds)+2)\n    result['Tagged-element envelope (paper mm)']='{:.1f} x {:.1f}'.format(boundary[1]-boundary[0],boundary[3]-boundary[2])\n    # Only annotation crop (when enabled) constrains annotation visibility.\n    crop=None\n    if view.CropBoxActive:\n        param=view.get_Parameter(DB.BuiltInParameter.VIEWER_ANNOTATION_CROP_ACTIVE)\n        if param is not None and param.AsInteger()==1:\n            bb=bbox(view.CropBox); mgr=view.GetCropRegionShapeManager()\n            crop=(bb[0]-mgr.LeftAnnotationCropOffset*304.8,bb[1]+mgr.RightAnnotationCropOffset*304.8,bb[2]-mgr.BottomAnnotationCropOffset*304.8,bb[3]+mgr.TopAnnotationCropOffset*304.8)\n    result['Annotation crop check']='Rectangular limit' if crop else 'No active annotation crop limit detected'\n    # Measure all eligible selected tags in a rollback-only subtransaction.\n    # First read true leader anchors, then turn off their leaders to measure heads.\n    tm=TransactionManager.Instance; tm.EnsureInTransaction(doc)\n    try:\n        measure=DB.SubTransaction(doc);measure.Start(); ready=[]; records=[]\n        try:\n            for k in prepared:\n                t=byid[k];p,ref=targets[k]\n                try:\n                    had=bool(t.HasLeader)\n                    if not had: t.HasLeader=True\n                    if t.LeaderEndCondition!=DB.LeaderEndCondition.Free:\n                        if not t.CanLeaderEndConditionBeAssigned(DB.LeaderEndCondition.Free): raise ValueError('Tag cannot use free leaders')\n                        t.LeaderEndCondition=DB.LeaderEndCondition.Free\n                    ready.append((k,had,p,ref))\n                except Exception as ex: skip(k,'Leader unsupported: '+str(ex))\n            doc.Regenerate(); measured=[]\n            for k,had,p,ref in ready:\n                try:\n                    t=byid[k]\n                    # Read the actual Revit leader endpoint, including newly enabled leaders.\n                    end=t.GetLeaderEnd(ref)\n                    t.HasLeader=False\n                    measured.append((k,end))\n                except Exception as ex: skip(k,'Leader anchor unavailable: '+str(ex))\n            doc.Regenerate()\n            for k,end in measured:\n                try:\n                    t=byid[k];head=t.TagHeadPosition; h=uv(head); box=bbox(t.get_BoundingBox(view))\n                    if box is None: raise ValueError('No tag head bounds')\n                    ext=(max(0.5,h[0]-box[0]),max(0.5,box[1]-h[0]),max(0.5,h[1]-box[2]),max(0.5,box[3]-h[1]))\n                    if ext[0]+ext[1]>60 or ext[2]+ext[3]>60: raise ValueError('Tag head box too large for bounded layout')\n                    records.append({'id':k,'anchor':uv(end),'end':end,'ext':ext});occupied[k]=box_at({'ext':ext},*h)\n                except Exception as ex: skip(k,'Measurement: '+str(ex))\n        finally:\n            if measure.GetStatus()==DB.TransactionStatus.Started: measure.RollBack()\n        if not records: return report('No tags support measured leader and head geometry.')\n        # Re-read actual restored head positions to ensure old boxes are consistent.\n        for r in records: occupied[r['id']]=box_at(r,*uv(byid[r['id']].TagHeadPosition))\n        planned,rejected,counts,used=plan_layout(records,boundary,occupied,gap,offset,lanes,crop)\n        result['Planned']=len(planned);result['Unplaced']=len(rejected);result['Rows / columns']=used\n        for s in SIDES: result[s]=counts[s]\n        for k in rejected: skip(k,'No room inside allowed perimeter lanes/crop')\n        if not apply: return report('PREVIEW ONLY - no changes. Set Apply = True to place planned tags.')\n        if not planned: return report('No perimeter space available. Nothing changed.')\n        # Per-tag subtransactions isolate unsupported writes. If a prior tag\n        # fails, its original head becomes an obstacle again for later tags.\n        # The outer subtransaction allows rollback if final verification fails.\n        work=DB.SubTransaction(doc);work.Start(); moved=0;leader_count=0;same=0;current=''\n        recmap={r['id']:r for r in records}; failed_old=[]; successful=[]\n        def verify(item):\n            t=byid[item['id']];ref=list(t.GetTaggedReferences())[0];r=recmap[item['id']]\n            h=uv(t.TagHeadPosition);end=uv(t.GetLeaderEnd(ref))\n            if not t.HasLeader or math.hypot(h[0]-item['head'][0],h[1]-item['head'][1])>0.15 or math.hypot(end[0]-r['anchor'][0],end[1]-r['anchor'][1])>0.15:\n                raise ValueError('Revit did not retain planned head/leader anchor')\n            if abs(item['head'][1]-r['anchor'][1])>0.02:\n                e=uv(t.GetLeaderElbow(ref))\n                if math.hypot(e[0]-item['elbow'][0],e[1]-item['elbow'][1])>0.15: raise ValueError('Revit did not retain planned leader elbow')\n            elif t.HasLeaderElbow(ref):\n                e=uv(t.GetLeaderElbow(ref))\n                if abs(e[1]-item['head'][1])>0.15: raise ValueError('Straight leader has a displaced elbow')\n        try:\n            for item in planned:\n                current=item['id']; t=byid[current]; r=recmap[current]\n                if any(overlaps(item['rect'],old,gap) for old in failed_old):\n                    skip(current,'Blocked by a tag whose placement failed')\n                    failed_old.append(occupied[current]);continue\n                one=DB.SubTransaction(doc);one.Start()\n                try:\n                    ref=list(t.GetTaggedReferences())[0];head=t.TagHeadPosition\n                    target=xyz_at(head,*item['head']);elbow=xyz_at(r['end'],*item['elbow'])\n                    old_has=bool(t.HasLeader);old_free=old_has and t.LeaderEndCondition==DB.LeaderEndCondition.Free\n                    unchanged=False\n                    if old_free and head.DistanceTo(target)<1e-7:\n                        try: verify(item);unchanged=True\n                        except Exception: pass\n                    if not unchanged:\n                        if not old_has: t.HasLeader=True\n                        if t.LeaderEndCondition!=DB.LeaderEndCondition.Free: t.LeaderEndCondition=DB.LeaderEndCondition.Free\n                        t.TagHeadPosition=target;t.SetLeaderEnd(ref,r['end'])\n                        if abs(item['head'][1]-r['anchor'][1])>0.02: t.SetLeaderElbow(ref,elbow)\n                        elif t.HasLeaderElbow(ref): t.SetLeaderElbow(ref,xyz_at(r['end'],(r['anchor'][0]+item['head'][0])/2,item['head'][1]))\n                        verify(item)\n                    if one.Commit()!=DB.TransactionStatus.Committed: raise RuntimeError('Tag placement not committed')\n                    successful.append(item)\n                    if unchanged: same+=1\n                    else:\n                        if head.DistanceTo(target)>1e-7: moved+=1\n                        leader_count+=1\n                except Exception as ex:\n                    if one.GetStatus()==DB.TransactionStatus.Started: one.RollBack()\n                    failures.append(current+': '+str(ex));failed_old.append(occupied[current])\n            doc.Regenerate()\n            for item in successful: current=item['id'];verify(item)\n            if work.Commit()!=DB.TransactionStatus.Committed: raise RuntimeError('Placement transaction not committed')\n            result['Moved']=moved;result['Leaders']=leader_count;result['Already positioned']=same\n            result['Applied']=len(successful)\n        except Exception as ex:\n            if work.GetStatus()==DB.TransactionStatus.Started: work.RollBack()\n            failures.append(current+': '+str(ex));return report('Final validation failed; placement batch rolled back.')\n        return report('Completed with skips/errors' if issues or failures else 'Completed')\n    finally: tm.TransactionTaskDone()\n\nif 'IN' in globals():\n    try: OUT=revit_run(IN)\n    except Exception as exc: OUT={'Status':'Failed','Error':str(exc),'Traceback':traceback.format_exc()}\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "9e91d14fd80f46fbb40f5737f0eb86da",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "d37911907fd9485cabfd9a810c1e54f7",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "c01cfaa8f55e41fdb9d69139e4609dcf",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b6a34db66e8d45c888970c6e4b5c9bb3",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "a89e9d780381484e8256231bfec26fc4",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "ebb28e6390ea4b859137d11f4fb82538",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "f8021d8752df47aa80a1cd65f8e2a6f4",
+          "Name": "IN[5]",
+          "Description": "Input #5",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "3247175071db465b8577b9c906388196",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Watch, CoreNodeModels",
+      "WatchWidth": 200.0,
+      "WatchHeight": 200.0,
+      "Id": "a5ab90cbf31c4b9281d1d420ae851d9e",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "8ad40b1e6069466e8ab43ade7954fe14",
+          "Name": "",
+          "Description": "Node to show output from",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "fdad4676bc89484a91e821ad7bd43bc2",
+          "Name": "",
+          "Description": "Node output",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Visualizes a node's output"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "c16249db979c4b43bf882604e7c20719",
+      "End": "d37911907fd9485cabfd9a810c1e54f7",
+      "Id": "f2a490cf78894babadf199cd3eba2ae7",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "6762c6afce9647409005087251a7e331",
+      "End": "c01cfaa8f55e41fdb9d69139e4609dcf",
+      "Id": "6a9ee768f50f45339c8b985f84add39a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a7f09b2befc748bd999f1def3347d289",
+      "End": "b6a34db66e8d45c888970c6e4b5c9bb3",
+      "Id": "68a244c778a74aa59a4da4ae5934a249",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "7c35fe59d47340d4b13305eecc8d3057",
+      "End": "a89e9d780381484e8256231bfec26fc4",
+      "Id": "a4cb7a7e15104539ab1b7180b3a57b31",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "e5b4e3a4c925420e96be64cf63971115",
+      "End": "ebb28e6390ea4b859137d11f4fb82538",
+      "Id": "b3f4c84cfdfe4287b07c9018a435e589",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "30ed599a9c26469f8bfe115517c1f412",
+      "End": "f8021d8752df47aa80a1cd65f8e2a6f4",
+      "Id": "88d3fa29f39e461ba07e92dd828476fa",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "3247175071db465b8577b9c906388196",
+      "End": "8ad40b1e6069466e8ab43ade7954fe14",
+      "Id": "0532a44a2bcd45e5a46c82750ad37d36",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "2.19",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "6.1",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.19.3.6394",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "385b61209be94f14822c50d72d0cbbe0",
+        "Name": "Select existing tags",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0,
+        "Y": 0
+      },
+      {
+        "Id": "5249253616d348fb9b535cff337ec385",
+        "Name": "All Tags Mode (fixed)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0,
+        "Y": 145
+      },
+      {
+        "Id": "5eb456a8ea2148ecbf7a418e3c97f01c",
+        "Name": "Tag clearance (paper mm)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0,
+        "Y": 255
+      },
+      {
+        "Id": "31508551efa5461c87577969d8d8000f",
+        "Name": "Boundary offset (paper mm)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0,
+        "Y": 365
+      },
+      {
+        "Id": "2f3f4e260b484e4bab61238f695d3d5a",
+        "Name": "Maximum lanes per side (1-6)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0,
+        "Y": 475
+      },
+      {
+        "Id": "c20fed8488c143e99449858f790aa7e9",
+        "Name": "Apply (False = preview only)",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 0,
+        "Y": 585
+      },
+      {
+        "Id": "9e91d14fd80f46fbb40f5737f0eb86da",
+        "Name": "Python Script",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 460,
+        "Y": 260
+      },
+      {
+        "Id": "a5ab90cbf31c4b9281d1d420ae851d9e",
+        "Name": "Alignment Results",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": true,
+        "Excluded": false,
+        "ShowGeometry": false,
+        "X": 790,
+        "Y": 260
+      }
+    ],
+    "Annotations": [],
+    "X": 70,
+    "Y": 60,
+    "Zoom": 0.8
+  }
+}
