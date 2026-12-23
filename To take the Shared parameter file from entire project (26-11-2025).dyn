@@ -1,0 +1,155 @@
+{
+  "Uuid": "4935002c-b040-479d-9e54-229db3e63afc",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "To take the Shared parameter file from entire project (26-11-2025)",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [
+    {
+      "Id": "a10e48dc90704e31b3d798e784539e8b",
+      "Name": "Folder Path ",
+      "Type": "string",
+      "Value": "C:\\Users\\JSE1529\\Downloads\\1.OA Building",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    }
+  ],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "NodeType": "PythonScriptNode",
+      "Code": "import clr\r\nimport System\r\nimport os\r\n\r\n# Revit API imports\r\nclr.AddReference(\"RevitServices\")\r\nfrom RevitServices.Persistence import DocumentManager\r\n\r\nclr.AddReference(\"RevitAPI\")\r\nfrom Autodesk.Revit.DB import *\r\n\r\n# Revit document\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\n# Output folder path from Dynamo\r\noutput_folder = IN[0]\r\n\r\n# Ensure correct file output path\r\noutput_file = os.path.join(output_folder, \"ProjectSharedParameters.txt\")\r\n\r\n# ---------------------------------------------------------------------\r\n# 1. Collect all shared parameter definitions used in the project\r\n# ---------------------------------------------------------------------\r\ncollector = FilteredElementCollector(doc).WhereElementIsNotElementType()\r\nelements = list(collector.ToElements())\r\nelements += list(FilteredElementCollector(doc).WhereElementIsElementType().ToElements())\r\n\r\nshared_params = {}   # GUID → Definition\r\n\r\nfor e in elements:\r\n    for p in e.Parameters:\r\n        if p.IsShared:\r\n            try:\r\n                guid = p.GUID.ToString()\r\n                if guid not in shared_params:\r\n                    shared_params[guid] = p.Definition\r\n            except:\r\n                pass\r\n\r\n# ---------------------------------------------------------------------\r\n# 2. Build Shared Parameter File Text\r\n# ---------------------------------------------------------------------\r\nlines = []\r\nlines.append(\"*\")\r\nlines.append(\"* Shared Parameters exported from Revit Project\")\r\nlines.append(\"*\")\r\nlines.append(\"[VERSION]\")\r\nlines.append(\"3\\n\")\r\n\r\nlines.append(\"[GROUPS]\")\r\n\r\ngroup_index = 1\r\ngroup_map = {}   # ParameterGroup enum → custom group name\r\n\r\nfor guid, definition in shared_params.items():\r\n    pg = definition.ParameterGroup\r\n    group_label = LabelUtils.GetLabelFor(pg)\r\n\r\n    if pg not in group_map:\r\n        group_name = \"GROUP_{}\".format(group_index)\r\n        group_map[pg] = group_name\r\n        lines.append(\"{}\\t{}\".format(group_name, group_label))\r\n        group_index += 1\r\n\r\nlines.append(\"\\n[PARAMETERS]\")\r\n\r\nfor guid, definition in shared_params.items():\r\n    pname = definition.Name\r\n    dtype = definition.ParameterType.ToString()  # Safe for all versions\r\n\r\n    pg = definition.ParameterGroup\r\n    group_name = group_map[pg]\r\n\r\n    # Shared Parameter file format:\r\n    # NAME   DATATYPE   GUID   GROUPNAME   VISIBLE\r\n    line = \"{}\\t{}\\t{}\\t{}\\t{}\".format(\r\n        pname,\r\n        dtype,\r\n        guid,\r\n        group_name,\r\n        1  # visible\r\n    )\r\n    lines.append(line)\r\n\r\n# ---------------------------------------------------------------------\r\n# 3. Write File\r\n# ---------------------------------------------------------------------\r\ntry:\r\n    with open(output_file, \"w\") as f:\r\n        f.write(\"\\n\".join(lines))\r\n\r\n    OUT = \"✅ Exported {} shared parameters to:\\n{}\".format(len(shared_params), output_file)\r\n\r\nexcept Exception as e:\r\n    OUT = \"❌ Failed to write file:\\n{}\".format(str(e))\r\n",
+      "Engine": "IronPython2",
+      "VariableInputPorts": true,
+      "Id": "a633543a08d446128e4eca6b58fe8fef",
+      "Inputs": [
+        {
+          "Id": "d7cf513cc7cc413882ca4c118794f37c",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "f1d99ce9d80647fa9a8e79eb59575087",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "C:\\Users\\JSE1529\\Downloads\\1.OA Building",
+      "Id": "a10e48dc90704e31b3d798e784539e8b",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "6223ad658e9048e0b4f3253236c569b7",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "6223ad658e9048e0b4f3253236c569b7",
+      "End": "d7cf513cc7cc413882ca4c118794f37c",
+      "Id": "60f990623e3445078ac0503e7689cfe2"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "2.12",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "1.10",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.12.1.8246",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "ShowGeometry": true,
+        "Name": "Python Script",
+        "Id": "a633543a08d446128e4eca6b58fe8fef",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 617.005078998865,
+        "Y": 340.681169640897
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Folder Path ",
+        "Id": "a10e48dc90704e31b3d798e784539e8b",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 283.70311459258932,
+        "Y": 286.59506110181712
+      }
+    ],
+    "Annotations": [],
+    "X": -118.22310913759179,
+    "Y": -84.32086748807518,
+    "Zoom": 1.0792537289518345
+  }
+}
