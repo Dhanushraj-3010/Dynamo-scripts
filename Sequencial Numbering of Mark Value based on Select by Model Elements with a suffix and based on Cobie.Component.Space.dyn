@@ -1,0 +1,436 @@
+{
+  "Uuid": "d595d49b-23fd-4d13-8832-b4457104a7e6",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Sequencial Numbering of Mark Value based on Select by Model Elements with a suffix and based on Cobie.Component.Space",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [
+    {
+      "Id": "cba9d1c12b52439a841691ab510ee4d8",
+      "Name": "Element Suffix",
+      "Type": "string",
+      "Value": "",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "5036848d92c445b1968e72d952da583f",
+      "Name": "Integer Slider",
+      "Type": "number",
+      "Value": "1",
+      "MaximumValue": 100.0,
+      "MinimumValue": 0.0,
+      "StepValue": 1.0,
+      "NumberType": "Integer",
+      "Description": "A slider that produces integer values.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "69d675d072fd488bb0b8d3572e8be890",
+      "Name": "Select Model Elements",
+      "Type": "hostSelection",
+      "Value": "",
+      "Description": "Select multiple elements from the Revit document.",
+      "SelectedIndex": 0
+    }
+  ],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "DSRevitNodesUI.Categories, DSRevitNodesUI",
+      "SelectedIndex": 547,
+      "SelectedString": "OST_Stairs",
+      "NodeType": "ExtensionNode",
+      "Id": "097d0561d72c4e32bf12bed491cae34b",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "f4dd8722a42b4756a025ba17301f9e60",
+          "Name": "Category",
+          "Description": "The selected Category.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "All built-in categories."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Mark",
+      "Id": "ceb85ef2aa1b4422a21bb1ee6fe615d0",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "7d7531f5b25d45b0958955a1f8ad646c",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "NodeType": "PythonScriptNode",
+      "Code": "import clr\r\n\r\nclr.AddReference(\"RevitServices\")\r\nfrom RevitServices.Persistence import DocumentManager\r\nfrom RevitServices.Transactions import TransactionManager\r\n\r\nclr.AddReference(\"RevitAPI\")\r\nfrom Autodesk.Revit.DB import *\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\n# -----------------------------------------\r\n# INPUTS (ROBUST)\r\n# -----------------------------------------\r\nraw_elements = IN[0]\r\nparameter_name = IN[1]\r\nstart_number = IN[2]\r\nprefix = IN[3]\r\n\r\n# Force list\r\nif isinstance(raw_elements, list):\r\n    elements = UnwrapElement(raw_elements)\r\nelse:\r\n    elements = [UnwrapElement(raw_elements)]\r\n\r\n# -----------------------------------------\r\n# VALIDATION\r\n# -----------------------------------------\r\nif not elements:\r\n    raise Exception(\"No elements selected\")\r\n\r\n# -----------------------------------------\r\n# FUNCTION: Get COBie Space\r\n# -----------------------------------------\r\ndef get_element_space(el):\r\n    p = el.LookupParameter(\"COBie.Component.Space\")\r\n    if p and p.HasValue:\r\n        return p.AsString()\r\n    return None\r\n\r\n# -----------------------------------------\r\n# GROUP BY COBie SPACE\r\n# -----------------------------------------\r\nspace_dict = {}\r\nno_space_elements = []\r\n\r\nfor el in elements:\r\n    space = get_element_space(el)\r\n    if space:\r\n        space_clean = space.replace(\" \", \"\")\r\n        space_dict.setdefault(space_clean, []).append(el)\r\n    else:\r\n        no_space_elements.append(el)\r\n\r\n# -----------------------------------------\r\n# PROCESS ELEMENTS\r\n# -----------------------------------------\r\nTransactionManager.Instance.EnsureInTransaction(doc)\r\n\r\nupdated = []\r\nskipped = []\r\n\r\nfor space_name, elems in space_dict.items():\r\n\r\n    counter = start_number\r\n    sorted_elements = sorted(elems, key=lambda x: x.Id.IntegerValue)\r\n\r\n    for el in sorted_elements:\r\n        try:\r\n            param = el.LookupParameter(parameter_name)\r\n            if param and not param.IsReadOnly:\r\n                seq = str(counter).zfill(3)\r\n                value = \"{}_{}_{}\".format(prefix, space_name, seq)\r\n\r\n                if param.StorageType == StorageType.String:\r\n                    param.Set(value)\r\n                elif param.StorageType == StorageType.Integer:\r\n                    param.Set(counter)\r\n\r\n                updated.append(el)\r\n                counter += 1\r\n            else:\r\n                skipped.append(el)\r\n        except:\r\n            skipped.append(el)\r\n\r\nTransactionManager.Instance.TransactionTaskDone()\r\n\r\n# -----------------------------------------\r\n# OUTPUT\r\n# -----------------------------------------\r\nOUT = {\r\n    \"Updated\": len(updated),\r\n    \"Skipped\": len(skipped),\r\n    \"No Space\": len(no_space_elements),\r\n    \"Total Elements\": len(elements),\r\n    \"Done\": True\r\n}\r\n",
+      "Engine": "IronPython2",
+      "VariableInputPorts": true,
+      "Id": "e2fa658d433f4f789ab3b067c8b71e85",
+      "Inputs": [
+        {
+          "Id": "cfb639413bd34cfbbdbf713f6093ef0d",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "89abceeb5dba4e99a0586fdc26e80c29",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "558c98e7b72f474e9336204985223aa2",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "8e4fc325a4b14f23923833dfea8dc043",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "bdc053e213be421cad5b2ac112f27472",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.IntegerSlider, CoreNodeModels",
+      "NodeType": "NumberInputNode",
+      "NumberType": "Integer",
+      "InputValue": 1,
+      "MaximumValue": 10000,
+      "MinimumValue": 1,
+      "StepValue": 1,
+      "Id": "3983ecef64dd43c39dc380ba8ecf434e",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "90149f3f709e4cd9adaeee68dcda9f04",
+          "Name": "",
+          "Description": "Int64",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "A slider that produces integer values."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "",
+      "Id": "cba9d1c12b52439a841691ab510ee4d8",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ae8473f0b2854dfbb22abb24547bc640",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "NodeType": "BooleanInputNode",
+      "InputValue": true,
+      "Id": "375ac23c74b74f1abb08f470f2a32d56",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "52573dd518c841f3bf9f2a3616e2679f",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Selection between a true and false."
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.Categories, DSRevitNodesUI",
+      "SelectedIndex": -1,
+      "SelectedString": "",
+      "NodeType": "ExtensionNode",
+      "Id": "bd3b9ad808b044f7942b6a4e7d047ebd",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "d6249d58d6ac4a4c808b7783804b4ffa",
+          "Name": "Category",
+          "Description": "The selected Category.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "All built-in categories."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.IntegerSlider, CoreNodeModels",
+      "NodeType": "NumberInputNode",
+      "NumberType": "Integer",
+      "InputValue": 1,
+      "MaximumValue": 100,
+      "MinimumValue": 0,
+      "StepValue": 1,
+      "Id": "5036848d92c445b1968e72d952da583f",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "d7cd8f39a0db422dad12b60e66f816e0",
+          "Name": "",
+          "Description": "Int64",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "A slider that produces integer values."
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementsSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [],
+      "Id": "69d675d072fd488bb0b8d3572e8be890",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "2ef4f87cb47a409fbe297c05aef2c0d1",
+          "Name": "Elements",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "7d7531f5b25d45b0958955a1f8ad646c",
+      "End": "89abceeb5dba4e99a0586fdc26e80c29",
+      "Id": "e5453cfe1cc7446d885ab313830b5f01"
+    },
+    {
+      "Start": "ae8473f0b2854dfbb22abb24547bc640",
+      "End": "8e4fc325a4b14f23923833dfea8dc043",
+      "Id": "9aaac189bc7e47ef8f9a5af5af9f250f"
+    },
+    {
+      "Start": "d7cd8f39a0db422dad12b60e66f816e0",
+      "End": "558c98e7b72f474e9336204985223aa2",
+      "Id": "346bb225cccd4c28adaddab351083d64"
+    },
+    {
+      "Start": "2ef4f87cb47a409fbe297c05aef2c0d1",
+      "End": "cfb639413bd34cfbbdbf713f6093ef0d",
+      "Id": "2d88ca7843a8471e91ec96a58e825382"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "2.12",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "1.10",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.12.1.8246",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "ShowGeometry": true,
+        "Name": "Categories",
+        "Id": "097d0561d72c4e32bf12bed491cae34b",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1357.4667368728797,
+        "Y": -94.930052281374515
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "String",
+        "Id": "ceb85ef2aa1b4422a21bb1ee6fe615d0",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 182.51118730918415,
+        "Y": 284.54050187482738
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Python Script",
+        "Id": "e2fa658d433f4f789ab3b067c8b71e85",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 612.7550401298796,
+        "Y": 313.4181616093843
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Integer Slider",
+        "Id": "3983ecef64dd43c39dc380ba8ecf434e",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1275.4926330677115,
+        "Y": 94.637480214317748
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Element Suffix",
+        "Id": "cba9d1c12b52439a841691ab510ee4d8",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 313.600221710838,
+        "Y": 421.797541314322
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Boolean",
+        "Id": "375ac23c74b74f1abb08f470f2a32d56",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1278.439647744804,
+        "Y": 165.03029590937388
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Categories",
+        "Id": "bd3b9ad808b044f7942b6a4e7d047ebd",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1349.3235408998148,
+        "Y": -7.3519595194584326
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Integer Slider",
+        "Id": "5036848d92c445b1968e72d952da583f",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": -180.29423502444382,
+        "Y": 335.23094410360278
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Select Model Elements",
+        "Id": "69d675d072fd488bb0b8d3572e8be890",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": -179.49828211225389,
+        "Y": 188.48711254136751
+      }
+    ],
+    "Annotations": [],
+    "X": 385.91806786162431,
+    "Y": 127.15930463072795,
+    "Zoom": 0.50972774161135292
+  }
+}

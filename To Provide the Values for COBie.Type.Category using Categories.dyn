@@ -1,0 +1,342 @@
+{
+  "Uuid": "6e8b9770-662b-4d0e-8aa9-3bf1d474ba09",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "To Provide the Values for COBie.Type.Category using Categories",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [
+    {
+      "Id": "e177e064d84e49e3abbd3ead3ff8fe73",
+      "Name": "Categories",
+      "Type": "dropdownSelection",
+      "Value": "",
+      "Description": "All built-in categories.",
+      "SelectedIndex": -1
+    }
+  ],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "NodeType": "PythonScriptNode",
+      "Code": "import clr\r\nclr.AddReference(\"RevitServices\")\r\nfrom RevitServices.Persistence import DocumentManager\r\nfrom RevitServices.Transactions import TransactionManager\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\n# ONE input only\r\nelements = UnwrapElement(IN[0]) if IN[0] else []\r\n\r\n# Remove duplicates\r\nelements = list(set(elements))\r\n\r\n# PARAMETER NAMES\r\ninst_param_number = \"Classification.Uniclass.Pr.Number\"\r\ninst_param_desc = \"Classification.Uniclass.Pr.Description\"\r\ntype_param_target = \"COBie.Type.Category\"\r\n\r\nTransactionManager.Instance.EnsureInTransaction(doc)\r\n\r\nprocessed_types = set()\r\nlog = []\r\n\r\nfor el in elements:\r\n    if not el:\r\n        continue\r\n\r\n    p_num = el.LookupParameter(inst_param_number)\r\n    p_desc = el.LookupParameter(inst_param_desc)\r\n\r\n    if not p_num or not p_desc:\r\n        log.append(\"Missing instance parameters\")\r\n        continue\r\n\r\n    val_num = p_num.AsString() or \"\"\r\n    val_desc = p_desc.AsString() or \"\"\r\n\r\n    if not val_num and not val_desc:\r\n        log.append(\"Empty values\")\r\n        continue\r\n\r\n    # REQUIRED FORMAT\r\n    merged_value = \"{}:{}\".format(val_num, val_desc)\r\n\r\n    el_type = doc.GetElement(el.GetTypeId())\r\n    if not el_type or el_type.Id.IntegerValue in processed_types:\r\n        continue\r\n\r\n    p_type = el_type.LookupParameter(type_param_target)\r\n    if p_type and not p_type.IsReadOnly:\r\n        p_type.Set(merged_value)\r\n        processed_types.add(el_type.Id.IntegerValue)\r\n        log.append(merged_value)\r\n    else:\r\n        log.append(\"Type parameter missing or read-only\")\r\n\r\nTransactionManager.Instance.TransactionTaskDone()\r\n\r\nOUT = log",
+      "Engine": "IronPython2",
+      "VariableInputPorts": true,
+      "Id": "f376243799004f42ac5e349642562b7e",
+      "Inputs": [
+        {
+          "Id": "e2037e1e3ab6444aa9e2022350323f8f",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "0aa9a10cf6f8450892363423be96e95b",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.CreateList, CoreNodeModels",
+      "VariableInputPorts": true,
+      "NodeType": "ExtensionNode",
+      "Id": "3893fe1157744aa0ad9d9b867090b4f7",
+      "Inputs": [
+        {
+          "Id": "b1deb3af1b104659b6fb11794fb8c6ed",
+          "Name": "item0",
+          "Description": "Item Index #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "817f6371f6dd47d99d5e0fda6b5c0d1b",
+          "Name": "item1",
+          "Description": "Item Index #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "d040b0ad863c427d9f336f31cfabdf14",
+          "Name": "list",
+          "Description": "A list (type: var[]..[])",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Makes a new list out of the given inputs"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "DSCore.List.Flatten@var[]..[],int",
+      "Id": "75066677d3ce48bd8991a716698d1726",
+      "Inputs": [
+        {
+          "Id": "09e109f98ebc4f9cbebfe8f131597922",
+          "Name": "list",
+          "Description": "List to flatten.\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "db1d9a4fe7324808baab42df1a7dd275",
+          "Name": "amount",
+          "Description": "Layers of list nesting to remove (-1 will remove all list nestings)\n\nint\nDefault value : -1",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "1ffd84ca57154d9f89576fb670cacb79",
+          "Name": "list",
+          "Description": "Flattened list by amount",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Flattens a nested list of lists by a certain amount.\n\nList.Flatten (list: var[]..[], amount: int = -1): var[]..[]"
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementsSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [],
+      "Id": "7e5e4bb456194d139633d06756cf1b98",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "0372e9e13ec24976b7878e1a221f8b18",
+          "Name": "Elements",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled"
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.Categories, DSRevitNodesUI",
+      "SelectedIndex": -1,
+      "SelectedString": "",
+      "NodeType": "ExtensionNode",
+      "Id": "e177e064d84e49e3abbd3ead3ff8fe73",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "fd255dccc5444847bc7cd6231a3ab55e",
+          "Name": "Category",
+          "Description": "The selected Category.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "All built-in categories."
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.ElementsOfCategory, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "Id": "ad57a651e82a4923919bc9964aceb8ee",
+      "Inputs": [
+        {
+          "Id": "baf6b235ab2f4b0c8f824f4fff6b7ecb",
+          "Name": "Category",
+          "Description": "The Category",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "ca51d1447d6a491e8ac0284cb1bb9fa6",
+          "Name": "Elements",
+          "Description": "An element type.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Get all elements of the specified category from the model."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "d040b0ad863c427d9f336f31cfabdf14",
+      "End": "09e109f98ebc4f9cbebfe8f131597922",
+      "Id": "7c433ae14c9e47369f8133dd0096f62a"
+    },
+    {
+      "Start": "1ffd84ca57154d9f89576fb670cacb79",
+      "End": "e2037e1e3ab6444aa9e2022350323f8f",
+      "Id": "8c53e384a03d4b0f8d550e097fdd5df6"
+    },
+    {
+      "Start": "0372e9e13ec24976b7878e1a221f8b18",
+      "End": "b1deb3af1b104659b6fb11794fb8c6ed",
+      "Id": "ecd3a74563fc4df0863386b143ce301d"
+    },
+    {
+      "Start": "fd255dccc5444847bc7cd6231a3ab55e",
+      "End": "baf6b235ab2f4b0c8f824f4fff6b7ecb",
+      "Id": "e908b192b4c8420098462c975241a393"
+    },
+    {
+      "Start": "ca51d1447d6a491e8ac0284cb1bb9fa6",
+      "End": "817f6371f6dd47d99d5e0fda6b5c0d1b",
+      "Id": "d2e49dad607146b5bb2ee82703c71ba6"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "2.12",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "1.10",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.12.1.8246",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "Id": "f376243799004f42ac5e349642562b7e",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Python Script",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 915.13386428959336,
+        "Y": 286.90877898211426
+      },
+      {
+        "Id": "3893fe1157744aa0ad9d9b867090b4f7",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "List Create",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 507.20105488768615,
+        "Y": 254.89035747425305
+      },
+      {
+        "Id": "75066677d3ce48bd8991a716698d1726",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "List.Flatten",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 657.81465432976074,
+        "Y": 291.91487967048238
+      },
+      {
+        "Id": "7e5e4bb456194d139633d06756cf1b98",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Select Model Elements",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 71.587174517027393,
+        "Y": 145.17962611175432
+      },
+      {
+        "Id": "e177e064d84e49e3abbd3ead3ff8fe73",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Categories",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 73.621738784910008,
+        "Y": 259.56645493993295
+      },
+      {
+        "Id": "ad57a651e82a4923919bc9964aceb8ee",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "All Elements of Category",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 257.1684320961283,
+        "Y": 366.14831210478746
+      }
+    ],
+    "Annotations": [],
+    "X": 145.14409291204913,
+    "Y": 126.04826100556781,
+    "Zoom": 0.93224393253515048
+  }
+}
