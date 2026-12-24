@@ -1,0 +1,2272 @@
+{
+  "Uuid": "16bb08c0-b3e2-481a-b8d9-c16f7cc46b41",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Provide values for Parameters for Classification Omniclass Uniclass",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [
+    {
+      "Id": "dbf7b7ec93704cb5ac2dc560a56f4358",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "Foul drainage above ground",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "63b588dec4094c7b988a387caa372187",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.NRM.1.Description",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "691a21d7573847b59b123165327b94db",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "EF_50_70",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "d9eca27ce2514eada0482ec7278bd542",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.Uniclass.EF.Number",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "4ae77b85539840caa40f3bf54864c60c",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.Uniclass.Pr.Description",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "d2775be9ada6486bac904b547ff53c69",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "Above-ground drainage pipes and fittings",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "8aad34cad04a48cd87974f6e9380de0f",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.Uniclass.Pr.Number",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "49f3871c807740329e3414991c058dfd",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "Pr_65_52_03",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "2a2d362086f648f4af51b961f05a8687",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.Uniclass.Ss.Description",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "e60a1dc32e6b48f0958102d8b293563a",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "Wastewater collection systems",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "c09d458c39b6437d9750be365941dd74",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.Uniclass.Ss.Number",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "fcb7c318ac6f448f8b0a408964ef49c5",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "Ss_50_35",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "eacbda73f44e48888dd852f83b4aefe1",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.NRM.1.Number",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "fd0e5e13acc74ba78befd41908db847b",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "5.1.4",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "d5cd70b0ab0147eb8c9224b14ea90dd3",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.Uniclass.EF.Description",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "d2809d98bc17463b8058c2c7eb26c8bf",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "Wastewater treatment and disposal",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "e4e3ee79c7b341a696c715b679d61a57",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.OmniClass.21.Description",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "e9884fda76e841ca902aa4e9c8afc1f2",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "Sanitary Sewerage Piping",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "729279405fb84b63a6acc1ed387ed2e1",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.OmniClass.21.Number",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "8f4d84b727274229bd1208fe8491d253",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "21-04 20 20 30",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "9301b52fa80f429a8ea40734a5face80",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.OmniClass.22.Description",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "afd5ffc9395b4fff8dc12d7396ad0a0c",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "Sanitary Waste and Vent Piping",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "d6022e6bff9d4c969d163ae5f1be4456",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.OmniClass.22.Number",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "3a6f17e32867428996f5d9d79cbc460b",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "22-22 11 16",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "5c0f97a98dd048b9822b85c157a39c8a",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.OmniClass.23.Description",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "8285f705850140f1be8af80891cacfe6",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "Piping",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "109aff2e0a824347a4a7949cb60e5ee3",
+      "Name": "Parameter Name",
+      "Type": "string",
+      "Value": "Classification.OmniClass.23.Number",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "c36360d9ddac443e9cec6e48ca1d2092",
+      "Name": "Parameter Value",
+      "Type": "string",
+      "Value": "23-27 39 00",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "986b9e2de6b2405792c67d923c03dd71",
+      "Name": "Select Model Elements",
+      "Type": "hostSelection",
+      "Value": "e4f4e2f6-3ae0-4b69-9502-7aecda0b03b0-00d32e6d,e4f4e2f6-3ae0-4b69-9502-7aecda0b03b0-00d32e9c,e4f4e2f6-3ae0-4b69-9502-7aecda0b03b0-00d32ea0,3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bc8,3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bda,3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bde,3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2be0,3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2be8,3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bec,3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bf0,3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bf4,19613a3b-3c22-467b-a284-fd92e7111448-012d4a2a,19613a3b-3c22-467b-a284-fd92e7111448-012d4a42,19613a3b-3c22-467b-a284-fd92e7111448-012d4c6d,19613a3b-3c22-467b-a284-fd92e7111448-012d4f90,19613a3b-3c22-467b-a284-fd92e7111448-012d5077,19613a3b-3c22-467b-a284-fd92e7111448-012d5079,0c7ab219-e442-4887-a7c4-03df2e0bc61f-017542c9,a4cd3a4f-b25a-4e1c-8b4f-112fcdc9dc64-01945f2b,a4cd3a4f-b25a-4e1c-8b4f-112fcdc9dc64-01945f2f,43accd89-cc5d-42ec-aec5-c3ab161d07d8-019ea50f,43accd89-cc5d-42ec-aec5-c3ab161d07d8-019ea513,f9c6ee7b-81c2-4413-8d17-086102ec1fee-019ea9f5,f9c6ee7b-81c2-4413-8d17-086102ec1fee-019ea9fa,e5a3c385-6fa2-423b-be01-67282bf9bcbe-01a3304e,e5a3c385-6fa2-423b-be01-67282bf9bcbe-01a33052,be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a301ce,be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a30324,be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a30330,be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a304ab,be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a30531,be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a30804,be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a30808,ab267323-e6b3-44b7-bffc-b50526682a25-01a3da5c,ab267323-e6b3-44b7-bffc-b50526682a25-01a3da60,ab267323-e6b3-44b7-bffc-b50526682a25-01a3dbb6,ab267323-e6b3-44b7-bffc-b50526682a25-01a3dbba,915f3fc6-bc97-4e2c-a9dc-7380622871ad-01a3ff0b,915f3fc6-bc97-4e2c-a9dc-7380622871ad-01a3ff0d,05cf8656-6757-4e39-9346-6244da72670b-01a3ffc4,05cf8656-6757-4e39-9346-6244da72670b-01a3ffc6,c6bbd527-e3c3-422d-9a36-2cfd31f610e8-01a4005e,c6bbd527-e3c3-422d-9a36-2cfd31f610e8-01a40060,c6bbd527-e3c3-422d-9a36-2cfd31f610e8-01a40069,c6bbd527-e3c3-422d-9a36-2cfd31f610e8-01a4006d,df142396-aac7-44cc-ab56-c5aeccd86341-01a3df4e,df142396-aac7-44cc-ab56-c5aeccd86341-01a3df52,df142396-aac7-44cc-ab56-c5aeccd86341-01a3e643,df142396-aac7-44cc-ab56-c5aeccd86341-01a3e647,2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3ed90,2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3ed94,2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3ef48,2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3ef4c,2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3f257,2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3f25b,2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3f389,2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3f38d,72f7e141-070c-4b14-a80f-55cc170d9ca6-01a3ec84,edadb9d5-77d6-4ece-bd6e-79849b046044-01a5b2d4,edadb9d5-77d6-4ece-bd6e-79849b046044-01a5b2d8,b179e62f-b2be-4e56-830a-1a75ebfa9988-01a63d6c,b179e62f-b2be-4e56-830a-1a75ebfa9988-01a63d70,4dd33657-7557-42f9-9c83-d985b530662a-01a7d0e7,4dd33657-7557-42f9-9c83-d985b530662a-01a7d0eb,4dd33657-7557-42f9-9c83-d985b530662a-01a7d0ec,4dd33657-7557-42f9-9c83-d985b530662a-01a7d0ee,4dd33657-7557-42f9-9c83-d985b530662a-01a7d2ba,4dd33657-7557-42f9-9c83-d985b530662a-01a7d2c0,4dd33657-7557-42f9-9c83-d985b530662a-01a7d2c1,4dd33657-7557-42f9-9c83-d985b530662a-01a7d2c5,ea00f38e-216e-4c53-826c-d224adf840f7-01a8c3bd,ea00f38e-216e-4c53-826c-d224adf840f7-01a8c3c1,ea00f38e-216e-4c53-826c-d224adf840f7-01a8c5ae,ea00f38e-216e-4c53-826c-d224adf840f7-01a8c5b2,d9393876-fcfc-4f85-a048-eb8a16ed5d00-01b100b8,8b5ca1c3-10f0-4937-82a6-dee9ac0ecc1f-01b1cf1e,8b5ca1c3-10f0-4937-82a6-dee9ac0ecc1f-01b1cf24,753897c2-ece4-4aa3-a876-5ff876e528fd-01c49572",
+      "Description": "Select multiple elements from the Revit document.",
+      "SelectedIndex": 0
+    }
+  ],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "d29ca556081b4d0eac7bf0666852185d",
+      "Inputs": [
+        {
+          "Id": "e6ed97e08f5649e098184520023de957",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "fee94a9e41c84442b91625c9517a87eb",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "537347bd45f7440a94b9cac716fba08d",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "02bbdcbba0494c0ea90c2fd5056369ee",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Foul drainage above ground",
+      "Id": "dbf7b7ec93704cb5ac2dc560a56f4358",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "09534abc951a47e09ce2aec3ba304a04",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.NRM.1.Description",
+      "Id": "63b588dec4094c7b988a387caa372187",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "d4c8551cbe95447bae99a0fb4c39c219",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "EF_50_70",
+      "Id": "691a21d7573847b59b123165327b94db",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c0d496ac0ee3435aae60115ae05ef6e3",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "4ca15587f4bc479ea5fb2618cd3e9c3d",
+      "Inputs": [
+        {
+          "Id": "d26f5242c1ad4061a1e33140d861e325",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "ce28472f9dc1451f949f18c6c4fb0b60",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "9c23fdb999034e018441f9e09fb524ea",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "f11271885d2443d2a380696a8d7ea988",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.Uniclass.EF.Number",
+      "Id": "d9eca27ce2514eada0482ec7278bd542",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "cccba25837624b979906e82dabbdec54",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "ffd1863e00544b62a199170de0167e51",
+      "Inputs": [
+        {
+          "Id": "0048cf5d7422437ba6156f7af900a542",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "6adbcc8854a44b42b58b7068be9a26de",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "2bf2bd4ec4d44b4e8c1e92e7868432ef",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "2c98be07f1764a51b3c41baf356a3afb",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.Uniclass.Pr.Description",
+      "Id": "4ae77b85539840caa40f3bf54864c60c",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "26ffc8c2878c448787a938590bf266b7",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Above-ground drainage pipes and fittings",
+      "Id": "d2775be9ada6486bac904b547ff53c69",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a8ed0ed4554f4cbbb026f59717ea9645",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "2d9a2f4871e94fc0a4b10ec3d8dc6084",
+      "Inputs": [
+        {
+          "Id": "2a066c4a322d433584ecdb160b5b40ff",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e34068a4f5d24e41b25b7e545d87d2b8",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "1d004b55640a4151932171696dafea8d",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "88aef73ff3c8491f830ddc04e66a9b3e",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.Uniclass.Pr.Number",
+      "Id": "8aad34cad04a48cd87974f6e9380de0f",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "8e491d81ea754ff09f0574015cb5f7b3",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Pr_65_52_03",
+      "Id": "49f3871c807740329e3414991c058dfd",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "24ae632f8d4641fe90da647703efc938",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "5ed7e7b272e749888b0f4c74e4d91978",
+      "Inputs": [
+        {
+          "Id": "dde43fae74274076bf01343830f9f895",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "efe85949222742b3884c2bb78a5f8573",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "2dfc55318e6f492c9c09f542581a9ca3",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "639c8591d05144fdb41a1d824e278286",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.Uniclass.Ss.Description",
+      "Id": "2a2d362086f648f4af51b961f05a8687",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "81333fbea9d849f7a91ced42adae0b60",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Wastewater collection systems",
+      "Id": "e60a1dc32e6b48f0958102d8b293563a",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "85fdaf3170d545b395de88fffc9b27c2",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "9bb18dd7e337410498c7006ca1ff9465",
+      "Inputs": [
+        {
+          "Id": "a36c621399f74cb6a85dd88d2763d1c6",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "eaf7fdec22aa47e2877bda6c3336b97f",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "9d775264fb49430cb1e23c47eb28b9ed",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "56716fc7a9d841e883da52144ba24612",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.Uniclass.Ss.Number",
+      "Id": "c09d458c39b6437d9750be365941dd74",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "96ee07f8b14d486190c228e44877790f",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Ss_50_35",
+      "Id": "fcb7c318ac6f448f8b0a408964ef49c5",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "2735569ea85d485b9c83d036fedf89f4",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "51934f340add467facab5f98fe19c721",
+      "Inputs": [
+        {
+          "Id": "d1f26ed397314288bcbd08f228934541",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d230364cbd9d4130bbf818bb5cc9b282",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e7eace93b674490b9fd582b4a6c417dc",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "0205947dd7d94a54b8ca5c2f8ee5933c",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.NRM.1.Number",
+      "Id": "eacbda73f44e48888dd852f83b4aefe1",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "891336f2e22441da9657d22d83ea4e05",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "5.1.4",
+      "Id": "fd0e5e13acc74ba78befd41908db847b",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "63a91a9e709b4a24a5e0dc6642ed3714",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "ea67f8bd3b7e4c29b0431093f938244a",
+      "Inputs": [
+        {
+          "Id": "6e7959ab09a949f89d5f3e7b9d487b91",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "72d593348f844c5b9f8e2cba93c0f91a",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "dd0ab05b88474b7b96909123a9e49700",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "1298a165cf28418c961fa2ff542cad77",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.Uniclass.EF.Description",
+      "Id": "d5cd70b0ab0147eb8c9224b14ea90dd3",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "3d09e9cc226b460987548168fe6c6d34",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Wastewater treatment and disposal",
+      "Id": "d2809d98bc17463b8058c2c7eb26c8bf",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "3500802ae0764d59acc5b294439d5bbc",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "1e1c464baeb94b798015b36480269b7d",
+      "Inputs": [
+        {
+          "Id": "3d27fb0437db42e39eaa48c2b29963ac",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "5470402b24ab40c4827e42e36ac368fb",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d6fe70b9231d41e8b8869d5f7f7f32c7",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4c67d121890a4669bf77d077b6118ad5",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.OmniClass.21.Description",
+      "Id": "e4e3ee79c7b341a696c715b679d61a57",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9991cff3006c4713a45ba4c6ccd27f77",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Sanitary Sewerage Piping",
+      "Id": "e9884fda76e841ca902aa4e9c8afc1f2",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "a82ee4e411434b6997a109420dbeb2e1",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "3e3c6c04b91845b79fd81484c8aa2b09",
+      "Inputs": [
+        {
+          "Id": "68fcebc1f6894f34a07bdbb05ee89fac",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "0a38bbadb19b4716b17a81b80c01af3c",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "9a8299bdbb1d4638a1a876f34dfaa5e5",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "8abe84c26f0140ea8d31568b5d004740",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.OmniClass.21.Number",
+      "Id": "729279405fb84b63a6acc1ed387ed2e1",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "0bca11e22baa4ce8b77fd02e1b0d5fae",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "21-04 20 20 30",
+      "Id": "8f4d84b727274229bd1208fe8491d253",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "989af1b7efe64c3abf93abc4812dfa80",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "f7aaba572fb4481bb658a2c6694a24a4",
+      "Inputs": [
+        {
+          "Id": "1ca6e09b493c48bda298ad9d375fff13",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "7b5c356a85694b5dbe49e39bc3ca85bd",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d728f942f25640eba609723bd636e6dc",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "f46b85011e124fe8a56c46439edc588f",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.OmniClass.22.Description",
+      "Id": "9301b52fa80f429a8ea40734a5face80",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "6453d30c2fe84a5eb9930066819c5167",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Sanitary Waste and Vent Piping",
+      "Id": "afd5ffc9395b4fff8dc12d7396ad0a0c",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "e8d7b6ed190845a98b6e11dc8e183169",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "a900d9dc997848b0b249ce3b363b5a64",
+      "Inputs": [
+        {
+          "Id": "a4917a0306774a6bb2ce69f8e6385612",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "0d6a5519dec34f478db7674551a3d71b",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "23ff0811ee2e4a7abde89e401439bb1d",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "99b33af2d1f04bfaa827f6f4f9054a55",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.OmniClass.22.Number",
+      "Id": "d6022e6bff9d4c969d163ae5f1be4456",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "7eb1ca71867447bf94072a5c369222b3",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "22-22 11 16",
+      "Id": "3a6f17e32867428996f5d9d79cbc460b",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "24721f7873624b5c8652dc63cfea5cab",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "e19e46bcb5a14dc8ad0873f0ebe0c923",
+      "Inputs": [
+        {
+          "Id": "ac0538711d174d798f707c835cd29a18",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "130571d34205404a89f520fb8f52c3fe",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d84e4ab9432241a98524433705670b56",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "3228f60a97b74feb8f3b69c01de971c2",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.OmniClass.23.Description",
+      "Id": "5c0f97a98dd048b9822b85c157a39c8a",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "e763a975696945b9ba17c31e698689fb",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Piping",
+      "Id": "8285f705850140f1be8af80891cacfe6",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "897718d32d9d4b8ba6220d06fce57087",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "0890b84c7bb54998acf862f2660b41fc",
+      "Inputs": [
+        {
+          "Id": "8435642e9b164de29c1340f8d4018ab4",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "2156c10b2f6741d281fa2b578d93aa8e",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b638fdcbff484f4d85154e26a54dab33",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "cb34618a850649f4876f368eaca4d59b",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Classification.OmniClass.23.Number",
+      "Id": "109aff2e0a824347a4a7949cb60e5ee3",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "93d920aafdcb415a842b288d18148449",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "23-27 39 00",
+      "Id": "c36360d9ddac443e9cec6e48ca1d2092",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "74c9ceefb9be4b5a95db9284896ab431",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementsSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "e4f4e2f6-3ae0-4b69-9502-7aecda0b03b0-00d32e6d",
+        "e4f4e2f6-3ae0-4b69-9502-7aecda0b03b0-00d32e9c",
+        "e4f4e2f6-3ae0-4b69-9502-7aecda0b03b0-00d32ea0",
+        "3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bc8",
+        "3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bda",
+        "3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bde",
+        "3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2be0",
+        "3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2be8",
+        "3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bec",
+        "3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bf0",
+        "3b79482d-3dd6-43cd-ab96-f45fd8e1c4d6-012d2bf4",
+        "19613a3b-3c22-467b-a284-fd92e7111448-012d4a2a",
+        "19613a3b-3c22-467b-a284-fd92e7111448-012d4a42",
+        "19613a3b-3c22-467b-a284-fd92e7111448-012d4c6d",
+        "19613a3b-3c22-467b-a284-fd92e7111448-012d4f90",
+        "19613a3b-3c22-467b-a284-fd92e7111448-012d5077",
+        "19613a3b-3c22-467b-a284-fd92e7111448-012d5079",
+        "0c7ab219-e442-4887-a7c4-03df2e0bc61f-017542c9",
+        "a4cd3a4f-b25a-4e1c-8b4f-112fcdc9dc64-01945f2b",
+        "a4cd3a4f-b25a-4e1c-8b4f-112fcdc9dc64-01945f2f",
+        "43accd89-cc5d-42ec-aec5-c3ab161d07d8-019ea50f",
+        "43accd89-cc5d-42ec-aec5-c3ab161d07d8-019ea513",
+        "f9c6ee7b-81c2-4413-8d17-086102ec1fee-019ea9f5",
+        "f9c6ee7b-81c2-4413-8d17-086102ec1fee-019ea9fa",
+        "e5a3c385-6fa2-423b-be01-67282bf9bcbe-01a3304e",
+        "e5a3c385-6fa2-423b-be01-67282bf9bcbe-01a33052",
+        "be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a301ce",
+        "be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a30324",
+        "be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a30330",
+        "be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a304ab",
+        "be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a30531",
+        "be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a30804",
+        "be82ab4b-f0b9-4eae-9269-8d0d099bbc84-01a30808",
+        "ab267323-e6b3-44b7-bffc-b50526682a25-01a3da5c",
+        "ab267323-e6b3-44b7-bffc-b50526682a25-01a3da60",
+        "ab267323-e6b3-44b7-bffc-b50526682a25-01a3dbb6",
+        "ab267323-e6b3-44b7-bffc-b50526682a25-01a3dbba",
+        "915f3fc6-bc97-4e2c-a9dc-7380622871ad-01a3ff0b",
+        "915f3fc6-bc97-4e2c-a9dc-7380622871ad-01a3ff0d",
+        "05cf8656-6757-4e39-9346-6244da72670b-01a3ffc4",
+        "05cf8656-6757-4e39-9346-6244da72670b-01a3ffc6",
+        "c6bbd527-e3c3-422d-9a36-2cfd31f610e8-01a4005e",
+        "c6bbd527-e3c3-422d-9a36-2cfd31f610e8-01a40060",
+        "c6bbd527-e3c3-422d-9a36-2cfd31f610e8-01a40069",
+        "c6bbd527-e3c3-422d-9a36-2cfd31f610e8-01a4006d",
+        "df142396-aac7-44cc-ab56-c5aeccd86341-01a3df4e",
+        "df142396-aac7-44cc-ab56-c5aeccd86341-01a3df52",
+        "df142396-aac7-44cc-ab56-c5aeccd86341-01a3e643",
+        "df142396-aac7-44cc-ab56-c5aeccd86341-01a3e647",
+        "2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3ed90",
+        "2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3ed94",
+        "2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3ef48",
+        "2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3ef4c",
+        "2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3f257",
+        "2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3f25b",
+        "2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3f389",
+        "2e6a8c3c-3fe8-4d35-9281-04f8aa675822-01a3f38d",
+        "72f7e141-070c-4b14-a80f-55cc170d9ca6-01a3ec84",
+        "edadb9d5-77d6-4ece-bd6e-79849b046044-01a5b2d4",
+        "edadb9d5-77d6-4ece-bd6e-79849b046044-01a5b2d8",
+        "b179e62f-b2be-4e56-830a-1a75ebfa9988-01a63d6c",
+        "b179e62f-b2be-4e56-830a-1a75ebfa9988-01a63d70",
+        "4dd33657-7557-42f9-9c83-d985b530662a-01a7d0e7",
+        "4dd33657-7557-42f9-9c83-d985b530662a-01a7d0eb",
+        "4dd33657-7557-42f9-9c83-d985b530662a-01a7d0ec",
+        "4dd33657-7557-42f9-9c83-d985b530662a-01a7d0ee",
+        "4dd33657-7557-42f9-9c83-d985b530662a-01a7d2ba",
+        "4dd33657-7557-42f9-9c83-d985b530662a-01a7d2c0",
+        "4dd33657-7557-42f9-9c83-d985b530662a-01a7d2c1",
+        "4dd33657-7557-42f9-9c83-d985b530662a-01a7d2c5",
+        "ea00f38e-216e-4c53-826c-d224adf840f7-01a8c3bd",
+        "ea00f38e-216e-4c53-826c-d224adf840f7-01a8c3c1",
+        "ea00f38e-216e-4c53-826c-d224adf840f7-01a8c5ae",
+        "ea00f38e-216e-4c53-826c-d224adf840f7-01a8c5b2",
+        "d9393876-fcfc-4f85-a048-eb8a16ed5d00-01b100b8",
+        "8b5ca1c3-10f0-4937-82a6-dee9ac0ecc1f-01b1cf1e",
+        "8b5ca1c3-10f0-4937-82a6-dee9ac0ecc1f-01b1cf24",
+        "753897c2-ece4-4aa3-a876-5ff876e528fd-01c49572"
+      ],
+      "Id": "986b9e2de6b2405792c67d923c03dd71",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "13ea1c798c9f46ff98dd8794bd1f2e46",
+          "Name": "Elements",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "09534abc951a47e09ce2aec3ba304a04",
+      "End": "537347bd45f7440a94b9cac716fba08d",
+      "Id": "1ecdb657c28c43bcbf0cb9e8c084fb5a"
+    },
+    {
+      "Start": "d4c8551cbe95447bae99a0fb4c39c219",
+      "End": "fee94a9e41c84442b91625c9517a87eb",
+      "Id": "b0525b1f95a643358f28cc2c53ff0d7b"
+    },
+    {
+      "Start": "c0d496ac0ee3435aae60115ae05ef6e3",
+      "End": "9c23fdb999034e018441f9e09fb524ea",
+      "Id": "01da545db171447dbbf0e192749b2c00"
+    },
+    {
+      "Start": "cccba25837624b979906e82dabbdec54",
+      "End": "ce28472f9dc1451f949f18c6c4fb0b60",
+      "Id": "f6c85113dc6e472f98f84a008aeb8777"
+    },
+    {
+      "Start": "26ffc8c2878c448787a938590bf266b7",
+      "End": "6adbcc8854a44b42b58b7068be9a26de",
+      "Id": "bb502bd2b49f4d47908851b37bec9b2d"
+    },
+    {
+      "Start": "a8ed0ed4554f4cbbb026f59717ea9645",
+      "End": "2bf2bd4ec4d44b4e8c1e92e7868432ef",
+      "Id": "dc7fa316355448c5992f502952e1a1da"
+    },
+    {
+      "Start": "8e491d81ea754ff09f0574015cb5f7b3",
+      "End": "e34068a4f5d24e41b25b7e545d87d2b8",
+      "Id": "6db214dd1838405385bc958e41001cee"
+    },
+    {
+      "Start": "24ae632f8d4641fe90da647703efc938",
+      "End": "1d004b55640a4151932171696dafea8d",
+      "Id": "46761558a92a4890a679101d6cfce9c6"
+    },
+    {
+      "Start": "81333fbea9d849f7a91ced42adae0b60",
+      "End": "efe85949222742b3884c2bb78a5f8573",
+      "Id": "a61b921520274428bc677188485882e3"
+    },
+    {
+      "Start": "85fdaf3170d545b395de88fffc9b27c2",
+      "End": "2dfc55318e6f492c9c09f542581a9ca3",
+      "Id": "b3da343d18b44bafb6a22b870face7c5"
+    },
+    {
+      "Start": "96ee07f8b14d486190c228e44877790f",
+      "End": "eaf7fdec22aa47e2877bda6c3336b97f",
+      "Id": "bdff4ab8c9c048889b954d6e81288969"
+    },
+    {
+      "Start": "2735569ea85d485b9c83d036fedf89f4",
+      "End": "9d775264fb49430cb1e23c47eb28b9ed",
+      "Id": "cb03d03e1abd41ca97d1b8713c0a817f"
+    },
+    {
+      "Start": "891336f2e22441da9657d22d83ea4e05",
+      "End": "d230364cbd9d4130bbf818bb5cc9b282",
+      "Id": "c10934f6ed0f4529aa98f029fb458c0d"
+    },
+    {
+      "Start": "63a91a9e709b4a24a5e0dc6642ed3714",
+      "End": "e7eace93b674490b9fd582b4a6c417dc",
+      "Id": "8152dae3beff436d899e88bab55e2168"
+    },
+    {
+      "Start": "3d09e9cc226b460987548168fe6c6d34",
+      "End": "72d593348f844c5b9f8e2cba93c0f91a",
+      "Id": "62b696b8364e42f2bf192d9836301558"
+    },
+    {
+      "Start": "3500802ae0764d59acc5b294439d5bbc",
+      "End": "dd0ab05b88474b7b96909123a9e49700",
+      "Id": "3236936e2b6b47959199fcc7e9b420ef"
+    },
+    {
+      "Start": "9991cff3006c4713a45ba4c6ccd27f77",
+      "End": "5470402b24ab40c4827e42e36ac368fb",
+      "Id": "d923ccd4bfc140b29d641db0b6bacf3f"
+    },
+    {
+      "Start": "a82ee4e411434b6997a109420dbeb2e1",
+      "End": "d6fe70b9231d41e8b8869d5f7f7f32c7",
+      "Id": "aaec1e95af3847669fd2bcaed6e83c3a"
+    },
+    {
+      "Start": "0bca11e22baa4ce8b77fd02e1b0d5fae",
+      "End": "0a38bbadb19b4716b17a81b80c01af3c",
+      "Id": "4b407374701f4279b5f0d381e2336a1c"
+    },
+    {
+      "Start": "989af1b7efe64c3abf93abc4812dfa80",
+      "End": "9a8299bdbb1d4638a1a876f34dfaa5e5",
+      "Id": "a5da8d4264a647abaa2637136e44c601"
+    },
+    {
+      "Start": "6453d30c2fe84a5eb9930066819c5167",
+      "End": "7b5c356a85694b5dbe49e39bc3ca85bd",
+      "Id": "3c9f3a37c91a429898c32b120ed03dfc"
+    },
+    {
+      "Start": "e8d7b6ed190845a98b6e11dc8e183169",
+      "End": "d728f942f25640eba609723bd636e6dc",
+      "Id": "7eb8eeebf8d54be980a1afd93a9899ea"
+    },
+    {
+      "Start": "7eb1ca71867447bf94072a5c369222b3",
+      "End": "0d6a5519dec34f478db7674551a3d71b",
+      "Id": "179269e5aa1447ec86b2f40138c18f8c"
+    },
+    {
+      "Start": "24721f7873624b5c8652dc63cfea5cab",
+      "End": "23ff0811ee2e4a7abde89e401439bb1d",
+      "Id": "fc31d63a32e7493082370e42bb55c352"
+    },
+    {
+      "Start": "e763a975696945b9ba17c31e698689fb",
+      "End": "130571d34205404a89f520fb8f52c3fe",
+      "Id": "b7fca6e767b04bb086e9167156777456"
+    },
+    {
+      "Start": "897718d32d9d4b8ba6220d06fce57087",
+      "End": "d84e4ab9432241a98524433705670b56",
+      "Id": "2906cc19651942a197a8c1aba7ff884b"
+    },
+    {
+      "Start": "93d920aafdcb415a842b288d18148449",
+      "End": "2156c10b2f6741d281fa2b578d93aa8e",
+      "Id": "faae8ea780ce42208bbf6e13567e07f8"
+    },
+    {
+      "Start": "74c9ceefb9be4b5a95db9284896ab431",
+      "End": "b638fdcbff484f4d85154e26a54dab33",
+      "Id": "306f95660d1748338441bf3cbdedd0a5"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "e6ed97e08f5649e098184520023de957",
+      "Id": "38075c805cbd40a2961f1d4e388227ce"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "d26f5242c1ad4061a1e33140d861e325",
+      "Id": "97668f0277644865b04380d3d84fb509"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "0048cf5d7422437ba6156f7af900a542",
+      "Id": "ee46dd075e2741c2ad2e40459cbbe8ca"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "2a066c4a322d433584ecdb160b5b40ff",
+      "Id": "7bf41b193fe44676b19c8c095079c56b"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "dde43fae74274076bf01343830f9f895",
+      "Id": "bd560c7d96824fb285e220d5974f1000"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "a36c621399f74cb6a85dd88d2763d1c6",
+      "Id": "3f3720cc9ba34399ad52ad23974c0925"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "d1f26ed397314288bcbd08f228934541",
+      "Id": "f1408f2fc1ea427aa59088f6b642b92b"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "6e7959ab09a949f89d5f3e7b9d487b91",
+      "Id": "201961f385ea44ef8115b056f1c69213"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "3d27fb0437db42e39eaa48c2b29963ac",
+      "Id": "676d2c85ac0e423fa4d4662d42992fe6"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "68fcebc1f6894f34a07bdbb05ee89fac",
+      "Id": "036ed0c9b6664662a487fda902e76cb0"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "1ca6e09b493c48bda298ad9d375fff13",
+      "Id": "a0633bd9478e4741867ead65c554d21d"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "a4917a0306774a6bb2ce69f8e6385612",
+      "Id": "30cb563927dc4d7aa3cddeeae2f01f4e"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "ac0538711d174d798f707c835cd29a18",
+      "Id": "2e91bee2b9384774a1e6980668a2ca50"
+    },
+    {
+      "Start": "13ea1c798c9f46ff98dd8794bd1f2e46",
+      "End": "8435642e9b164de29c1340f8d4018ab4",
+      "Id": "1db62c99dec04290b520ff322ced797f"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "2.12",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "1.10",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.12.1.8246",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -18.394733428955078,
+      "EyeY": 25.510959625244141,
+      "EyeZ": 56.7412109375,
+      "LookX": 13.394733428955078,
+      "LookY": -14.510959625244141,
+      "LookZ": -64.7412109375,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "Id": "d29ca556081b4d0eac7bf0666852185d",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1219.64405405206,
+        "Y": 192.861920786784
+      },
+      {
+        "Id": "dbf7b7ec93704cb5ac2dc560a56f4358",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 552.64658351387243,
+        "Y": 353.32638571562569
+      },
+      {
+        "Id": "63b588dec4094c7b988a387caa372187",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 553.41280203606846,
+        "Y": 256.39606396630319
+      },
+      {
+        "Id": "691a21d7573847b59b123165327b94db",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 557.46011756929443,
+        "Y": 563.51737280239354
+      },
+      {
+        "Id": "4ca15587f4bc479ea5fb2618cd3e9c3d",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1224.4575881074825,
+        "Y": 403.05290787355159
+      },
+      {
+        "Id": "d9eca27ce2514eada0482ec7278bd542",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 558.22633609149045,
+        "Y": 466.58705105307058
+      },
+      {
+        "Id": "ffd1863e00544b62a199170de0167e51",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1224.4575881074804,
+        "Y": 622.87096307116337
+      },
+      {
+        "Id": "4ae77b85539840caa40f3bf54864c60c",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 558.22633609149045,
+        "Y": 686.40510625068237
+      },
+      {
+        "Id": "d2775be9ada6486bac904b547ff53c69",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 557.46011756929443,
+        "Y": 783.33542800000532
+      },
+      {
+        "Id": "2d9a2f4871e94fc0a4b10ec3d8dc6084",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1222.6435986556421,
+        "Y": 838.73570783990817
+      },
+      {
+        "Id": "8aad34cad04a48cd87974f6e9380de0f",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 556.41234663965213,
+        "Y": 902.26985101942716
+      },
+      {
+        "Id": "49f3871c807740329e3414991c058dfd",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 555.6461281174561,
+        "Y": 999.20017276875012
+      },
+      {
+        "Id": "5ed7e7b272e749888b0f4c74e4d91978",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1225.2434013645316,
+        "Y": 1025.9215028801018
+      },
+      {
+        "Id": "2a2d362086f648f4af51b961f05a8687",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 559.0121493485434,
+        "Y": 1089.4556460596209
+      },
+      {
+        "Id": "e60a1dc32e6b48f0958102d8b293563a",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 558.24593082634738,
+        "Y": 1186.3859678089439
+      },
+      {
+        "Id": "9bb18dd7e337410498c7006ca1ff9465",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1217.4439932378555,
+        "Y": 1252.1043385536689
+      },
+      {
+        "Id": "c09d458c39b6437d9750be365941dd74",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 551.21274122186855,
+        "Y": 1315.6384817331889
+      },
+      {
+        "Id": "fcb7c318ac6f448f8b0a408964ef49c5",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 550.44652269967264,
+        "Y": 1412.5688034825089
+      },
+      {
+        "Id": "51934f340add467facab5f98fe19c721",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1222.6435986556426,
+        "Y": 1475.6873715183444
+      },
+      {
+        "Id": "eacbda73f44e48888dd852f83b4aefe1",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 556.41234663965167,
+        "Y": 1539.2215146978644
+      },
+      {
+        "Id": "fd0e5e13acc74ba78befd41908db847b",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 555.64612811745565,
+        "Y": 1636.1518364471845
+      },
+      {
+        "Id": "ea67f8bd3b7e4c29b0431093f938244a",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1222.6435986556398,
+        "Y": 1680.1480765336639
+      },
+      {
+        "Id": "d5cd70b0ab0147eb8c9224b14ea90dd3",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 556.41234663965167,
+        "Y": 1743.6822197131839
+      },
+      {
+        "Id": "d2809d98bc17463b8058c2c7eb26c8bf",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 555.64612811745565,
+        "Y": 1840.6125414625039
+      },
+      {
+        "Id": "1e1c464baeb94b798015b36480269b7d",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1219.4980493477119,
+        "Y": 1906.6276267044793
+      },
+      {
+        "Id": "e4e3ee79c7b341a696c715b679d61a57",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 553.26679733172375,
+        "Y": 1970.1617698839993
+      },
+      {
+        "Id": "e9884fda76e841ca902aa4e9c8afc1f2",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 552.50057880952772,
+        "Y": 2067.0920916333193
+      },
+      {
+        "Id": "3e3c6c04b91845b79fd81484c8aa2b09",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1219.4980493477099,
+        "Y": 2117.3794303356544
+      },
+      {
+        "Id": "729279405fb84b63a6acc1ed387ed2e1",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 553.26679733172375,
+        "Y": 2180.9135735151744
+      },
+      {
+        "Id": "8f4d84b727274229bd1208fe8491d253",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 552.50057880952772,
+        "Y": 2277.8438952644942
+      },
+      {
+        "Id": "f7aaba572fb4481bb658a2c6694a24a4",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1216.2905650468465,
+        "Y": 2321.0546834404695
+      },
+      {
+        "Id": "9301b52fa80f429a8ea40734a5face80",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 550.05931303086038,
+        "Y": 2384.5888266199895
+      },
+      {
+        "Id": "afd5ffc9395b4fff8dc12d7396ad0a0c",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 549.29309450866435,
+        "Y": 2481.5191483693097
+      },
+      {
+        "Id": "a900d9dc997848b0b249ce3b363b5a64",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1214.6868228964186,
+        "Y": 2516.7112257931271
+      },
+      {
+        "Id": "d6022e6bff9d4c969d163ae5f1be4456",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 548.45557088042881,
+        "Y": 2580.2453689726472
+      },
+      {
+        "Id": "3a6f17e32867428996f5d9d79cbc460b",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 547.68935235823278,
+        "Y": 2677.1756907219674
+      },
+      {
+        "Id": "e19e46bcb5a14dc8ad0873f0ebe0c923",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1217.8943071972831,
+        "Y": 2704.3490573936265
+      },
+      {
+        "Id": "5c0f97a98dd048b9822b85c157a39c8a",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 551.663055181292,
+        "Y": 2767.88320057315
+      },
+      {
+        "Id": "8285f705850140f1be8af80891cacfe6",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 550.89683665909615,
+        "Y": 2864.8135223224667
+      },
+      {
+        "Id": "0890b84c7bb54998acf862f2660b41fc",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Name": "Element.SetParameterByName",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 1214.9403822046525,
+        "Y": 2905.9544381404817
+      },
+      {
+        "Id": "109aff2e0a824347a4a7949cb60e5ee3",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Name",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 548.70913018866418,
+        "Y": 2969.4885813200017
+      },
+      {
+        "Id": "c36360d9ddac443e9cec6e48ca1d2092",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Parameter Value",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 547.94291166646826,
+        "Y": 3066.4189030693215
+      },
+      {
+        "Id": "986b9e2de6b2405792c67d923c03dd71",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Name": "Select Model Elements",
+        "ShowGeometry": true,
+        "Excluded": false,
+        "X": 624.40687562453229,
+        "Y": -5.2638745893005421
+      }
+    ],
+    "Annotations": [],
+    "X": 322.45465103366791,
+    "Y": 138.18342353168725,
+    "Zoom": 0.48632418916219422
+  }
+}

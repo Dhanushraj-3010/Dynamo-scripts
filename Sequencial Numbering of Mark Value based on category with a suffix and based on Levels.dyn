@@ -1,0 +1,327 @@
+{
+  "Uuid": "d595d49b-23fd-4d13-8832-b4457104a7e6",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Sequencial Numbering of Mark Value based on category with a suffix and based on Levels",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "DSRevitNodesUI.Categories, DSRevitNodesUI",
+      "SelectedIndex": 547,
+      "SelectedString": "OST_Stairs",
+      "NodeType": "ExtensionNode",
+      "Id": "097d0561d72c4e32bf12bed491cae34b",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "f4dd8722a42b4756a025ba17301f9e60",
+          "Name": "Category",
+          "Description": "The selected Category.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "All built-in categories."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "Mark",
+      "Id": "ceb85ef2aa1b4422a21bb1ee6fe615d0",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "7d7531f5b25d45b0958955a1f8ad646c",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "NodeType": "PythonScriptNode",
+      "Code": "import clr\r\nimport System\r\nfrom System import Enum\r\n\r\nclr.AddReference(\"RevitServices\")\r\nfrom RevitServices.Persistence import DocumentManager\r\nfrom RevitServices.Transactions import TransactionManager\r\n\r\nclr.AddReference(\"RevitAPI\")\r\nfrom Autodesk.Revit.DB import *\r\n\r\n# Inputs\r\ninput_category = IN[0]\r\nparameter_name = IN[1]\r\nstart_number = IN[2]\r\nprefix = IN[3]\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\n\r\n# -----------------------------------------\r\n# FUNCTION: Get Level name from element\r\n# -----------------------------------------\r\ndef get_element_level(el):\r\n    # 1. Built-in LevelId\r\n    try:\r\n        if el.LevelId and el.LevelId != ElementId.InvalidElementId:\r\n            level = doc.GetElement(el.LevelId)\r\n            if level:\r\n                return level.Name\r\n    except:\r\n        pass\r\n\r\n    # 2. Check known level-type parameters\r\n    level_params = [\r\n        \"Base Level\",\r\n        \"Reference Level\",\r\n        \"Schedule Level\",\r\n        \"Level\",\r\n        \"Work Plane\"\r\n    ]\r\n\r\n    for p_name in level_params:\r\n        p = el.LookupParameter(p_name)\r\n        if p:\r\n            try:\r\n                level = doc.GetElement(p.AsElementId())\r\n                if level:\r\n                    return level.Name\r\n            except:\r\n                pass\r\n\r\n    # Nothing found\r\n    return None\r\n\r\n\r\n# -----------------------------------------\r\n# CATEGORY HANDLING\r\n# -----------------------------------------\r\n\r\n# Convert to BuiltInCategory enum\r\nif isinstance(input_category, int):\r\n    bic = System.Enum.ToObject(BuiltInCategory, input_category)\r\nelif hasattr(input_category, \"Id\"):\r\n    try:\r\n        bic = System.Enum.ToObject(BuiltInCategory, input_category.Id)\r\n    except:\r\n        OUT = \"Error: Unable to resolve BuiltInCategory from Category object.\"\r\n        raise\r\nelse:\r\n    OUT = \"Error: Invalid category input\"\r\n    raise\r\n\r\n# Collect elements by category\r\ncollector = (\r\n    FilteredElementCollector(doc)\r\n    .OfCategory(bic)\r\n    .WhereElementIsNotElementType()\r\n    .ToElements()\r\n)\r\n\r\n# -----------------------------------------\r\n# GROUP ELEMENTS BY LEVEL\r\n# -----------------------------------------\r\n\r\nlevel_dict = {}\r\nno_level_elements = []\r\n\r\nfor el in collector:\r\n    lvl = get_element_level(el)\r\n    if lvl:\r\n        lvl_clean = lvl.replace(\" \", \"\")\r\n        level_dict.setdefault(lvl_clean, []).append(el)\r\n    else:\r\n        no_level_elements.append(el)\r\n\r\n\r\n# -----------------------------------------\r\n# PROCESS ELEMENTS LEVEL BY LEVEL\r\n# -----------------------------------------\r\n\r\nTransactionManager.Instance.EnsureInTransaction(doc)\r\n\r\nupdated = []\r\nskipped = []\r\n\r\nfor lvl_name, elements in level_dict.items():\r\n\r\n    counter = start_number\r\n\r\n    # Sort for stable output\r\n    sorted_elements = sorted(elements, key=lambda x: x.Id.IntegerValue)\r\n\r\n    for el in sorted_elements:\r\n        try:\r\n            param = el.LookupParameter(parameter_name)\r\n            if param:\r\n                seq = str(counter).zfill(3)\r\n                final_value = \"{}_{}_{}\".format(prefix, lvl_name, seq)\r\n\r\n                if param.StorageType == StorageType.String:\r\n                    param.Set(final_value)\r\n                elif param.StorageType == StorageType.Integer:\r\n                    param.Set(counter)\r\n\r\n                updated.append(el)\r\n                counter += 1\r\n            else:\r\n                skipped.append(el)\r\n\r\n        except:\r\n            skipped.append(el)\r\n\r\nTransactionManager.Instance.TransactionTaskDone()\r\n\r\n\r\n# -----------------------------------------\r\n# OUTPUT\r\n# -----------------------------------------\r\n\r\nOUT = {\r\n    \"Updated\": len(updated),\r\n    \"Skipped (Missing Param)\": len(skipped),\r\n    \"No Level Elements\": len(no_level_elements),\r\n    \"Prefix\": prefix,\r\n    \"Done\": True\r\n}\r\n",
+      "Engine": "IronPython2",
+      "VariableInputPorts": true,
+      "Id": "e2fa658d433f4f789ab3b067c8b71e85",
+      "Inputs": [
+        {
+          "Id": "cfb639413bd34cfbbdbf713f6093ef0d",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "89abceeb5dba4e99a0586fdc26e80c29",
+          "Name": "IN[1]",
+          "Description": "Input #1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "558c98e7b72f474e9336204985223aa2",
+          "Name": "IN[2]",
+          "Description": "Input #2",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "8e4fc325a4b14f23923833dfea8dc043",
+          "Name": "IN[3]",
+          "Description": "Input #3",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "ba5a736e8fcf474abc4118a625be1394",
+          "Name": "IN[4]",
+          "Description": "Input #4",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "bdc053e213be421cad5b2ac112f27472",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.IntegerSlider, CoreNodeModels",
+      "NodeType": "NumberInputNode",
+      "NumberType": "Integer",
+      "InputValue": 1,
+      "MaximumValue": 10000,
+      "MinimumValue": 1,
+      "StepValue": 1,
+      "Id": "3983ecef64dd43c39dc380ba8ecf434e",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "90149f3f709e4cd9adaeee68dcda9f04",
+          "Name": "",
+          "Description": "Int64",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "A slider that produces integer values."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "FL",
+      "Id": "cba9d1c12b52439a841691ab510ee4d8",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "ae8473f0b2854dfbb22abb24547bc640",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.BoolSelector, CoreNodeModels",
+      "NodeType": "BooleanInputNode",
+      "InputValue": true,
+      "Id": "375ac23c74b74f1abb08f470f2a32d56",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "52573dd518c841f3bf9f2a3616e2679f",
+          "Name": "",
+          "Description": "Boolean",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Selection between a true and false."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "f4dd8722a42b4756a025ba17301f9e60",
+      "End": "cfb639413bd34cfbbdbf713f6093ef0d",
+      "Id": "e4abd1cea561442789a3e0bc5701ec64"
+    },
+    {
+      "Start": "7d7531f5b25d45b0958955a1f8ad646c",
+      "End": "89abceeb5dba4e99a0586fdc26e80c29",
+      "Id": "e5453cfe1cc7446d885ab313830b5f01"
+    },
+    {
+      "Start": "90149f3f709e4cd9adaeee68dcda9f04",
+      "End": "558c98e7b72f474e9336204985223aa2",
+      "Id": "ac768e793d67450b9c07bf8acc82a5c1"
+    },
+    {
+      "Start": "ae8473f0b2854dfbb22abb24547bc640",
+      "End": "8e4fc325a4b14f23923833dfea8dc043",
+      "Id": "9aaac189bc7e47ef8f9a5af5af9f250f"
+    },
+    {
+      "Start": "52573dd518c841f3bf9f2a3616e2679f",
+      "End": "ba5a736e8fcf474abc4118a625be1394",
+      "Id": "a7bbed80c58b461dae8237329a5ea5a8"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "2.12",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "1.10",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.12.1.8246",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "ShowGeometry": true,
+        "Name": "Categories",
+        "Id": "097d0561d72c4e32bf12bed491cae34b",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 311.91081392245854,
+        "Y": 183.04720845425277
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "String",
+        "Id": "ceb85ef2aa1b4422a21bb1ee6fe615d0",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 416.748623701772,
+        "Y": 273.93646622498
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Python Script",
+        "Id": "e2fa658d433f4f789ab3b067c8b71e85",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 563.07639577287352,
+        "Y": 260.75879859095789
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Integer Slider",
+        "Id": "3983ecef64dd43c39dc380ba8ecf434e",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 179.723013508582,
+        "Y": 346.022989852028
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Element Suffix",
+        "Id": "cba9d1c12b52439a841691ab510ee4d8",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 323.54796069133562,
+        "Y": 421.797541314322
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Boolean",
+        "Id": "375ac23c74b74f1abb08f470f2a32d56",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 358.46054208652743,
+        "Y": 526.32708248923279
+      }
+    ],
+    "Annotations": [],
+    "X": -140.93016408790362,
+    "Y": -106.89084612687881,
+    "Zoom": 0.82770257044119044
+  }
+}
