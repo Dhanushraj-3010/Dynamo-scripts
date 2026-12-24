@@ -1,0 +1,450 @@
+{
+  "Uuid": "16bb08c0-b3e2-481a-b8d9-c16f7cc46b41",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Copy Value from One to Another",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [
+    {
+      "Id": "07a04729561b4426bbaa96ff54b8f13a",
+      "Name": "Select Model Elements",
+      "Type": "hostSelection",
+      "Value": "fca405be-a31f-4cb7-ae24-471a54cc2c4c-0027b870,f21f9618-2739-476f-a3f7-87ffe30eb49f-00330432,e98b1eba-1e4e-4a43-ac51-772dea61dd95-00330c3e,38ab1d3c-0cab-4a31-9a76-10717dbce1ca-0033242c,ac1771cc-d184-4b4e-aa06-0ebaba2604f5-0033dec4,ac1771cc-d184-4b4e-aa06-0ebaba2604f5-0033f3db,992debdf-5b9e-4c54-a9db-4f41c49c21f5-0034143e,f89b9d3a-fb2e-4d07-b528-cda6c1e00fe1-0068f1b4,ef264f88-a99f-4dbf-bb51-bf84c2095c5f-00746dac,6b13d4ab-50d1-4f32-949a-2f7b4847743c-0075d0c7,edfcb085-c33d-41a2-a9ae-2d370211bf1e-00762568,c9011d22-b36e-4f7b-a822-75c59d3ea7d3-00764392,77742d49-b8be-46ef-87f0-db0efcbd317b-007689b6,77742d49-b8be-46ef-87f0-db0efcbd317b-00768ad7,23d801f8-3e24-43a5-902f-029df9074d9b-008defcd,637d96cf-47de-4393-bb71-8014d8d65edc-008e0fa2,12237307-fe50-454d-ba53-55784e0e449f-008e130d,a6a79441-397f-4d96-9e6e-5ffccfed39de-008e2467,85b52dfa-a7c2-4889-8d1d-a8d42c58bafe-008e724f,85b52dfa-a7c2-4889-8d1d-a8d42c58bafe-008e7a47,a75bc811-3551-47ea-b277-e605a0a1f351-008e7ecf,4d7b7b1a-3e32-45d0-a73f-c871e370f599-008e8d05,60b1a13f-38b0-4225-90bc-7b6a5ea86642-008e9339,faa48d19-b072-4530-b354-3f50230e1781-008ea277,975ca8c7-5f53-4d89-876a-d8a7c6870f88-008ea7f8,975ca8c7-5f53-4d89-876a-d8a7c6870f88-008ea869,1a541e07-93c3-4c79-98e4-8cbc149f94b4-008f3fbc,6e4e862b-6c83-4378-ba1c-641d0c1e0797-008f45b1,6e4e862b-6c83-4378-ba1c-641d0c1e0797-008f5bca,20eb859b-d6f3-4f42-b82b-e002a35697bd-008f6650,35740c5e-7813-4e62-93d3-05d754d6cd49-008f875b,02ce3870-bce1-4da3-ae0c-60de66a3c03b-008f92e7,e45314fd-da1c-42e1-8fda-1ac270b85f48-008f9911,e45314fd-da1c-42e1-8fda-1ac270b85f48-008fa0b2,a2917f5f-9680-4b91-95e5-2996a0f4998f-008fa6af,a2917f5f-9680-4b91-95e5-2996a0f4998f-008fac45,4a7c496b-4b7d-4294-a3b8-86222cabe523-0096904b,a162a1a1-6a11-4fa7-bc73-783a6ca054a3-009c4d75,ffd7f9bf-8f18-4c64-abcc-0c13593295cd-009cea90,ffd7f9bf-8f18-4c64-abcc-0c13593295cd-009cf108,ee72e406-b079-4360-91f1-9acc72264f2a-009ebd91,ee72e406-b079-4360-91f1-9acc72264f2a-009ebee7,ee72e406-b079-4360-91f1-9acc72264f2a-009ec122,ee72e406-b079-4360-91f1-9acc72264f2a-009edfaf,bef01017-bf76-4f81-be48-9007cfe5229b-00a02bdd,bef01017-bf76-4f81-be48-9007cfe5229b-00a02be6,97031673-7343-47c7-b80c-199d62f44fa8-00a02f97,97031673-7343-47c7-b80c-199d62f44fa8-00a030e0,97031673-7343-47c7-b80c-199d62f44fa8-00a03289,597e9c66-30c6-4f86-9fae-5faea9d33d0c-00a0669f,7c07acb8-f0fb-4da5-abaa-ae571c93210b-00a0bd2a,7c07acb8-f0fb-4da5-abaa-ae571c93210b-00a0bd2b,4481d1c3-0b8b-4a1f-9320-82b6ab13ce33-00a1bc26,fbb34a47-6d00-443b-b03c-26fda14d9811-00a4351d,82498700-2a5a-4094-a45f-7048b65b6cc6-00a4a5c0,82498700-2a5a-4094-a45f-7048b65b6cc6-00a4a5c1,82498700-2a5a-4094-a45f-7048b65b6cc6-00a4a5c2,a7854cca-f1c4-49ce-8a31-88aba4226c25-00b30e82,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43eed,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43f10,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43f31,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43f51,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43fb7,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43ff2,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43ff8,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43fff,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44006,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4400d,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4400e,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44015,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44018,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4401d,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44026,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44030,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44031,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44043,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44048,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4404c,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4404d,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44076,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4407f,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44080,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44085,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44090,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44099,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44122,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44308,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44324,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4433b,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b445a4,c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b445df,9c58b228-5367-4d7d-a6bc-7331ca1c746c-00b598ed,82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b493ca,82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b49426,82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b4943d,82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b4d244,82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b4d693,82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b4d694,7bc332c0-2433-4ee8-84ea-aaebb2f40bab-00bcf82f,7bc332c0-2433-4ee8-84ea-aaebb2f40bab-00bcf94a,53f34797-09a8-46e4-89c4-75d5e067f7c6-00bdd2e6,0d9eaadf-1a09-44d5-9fd5-46f5e28e4829-00bde77d,efaaed5d-425e-4f05-8c9f-130bde6f1865-00bdf6f2,8940b2a3-5911-4301-9825-c35e5683f54b-00bdfc56,88971286-b992-4417-ab15-84ee3bd216a8-00bdbebe,e16d4380-0ce8-41df-b66c-6fb397c8b1e6-00be1911,e16d4380-0ce8-41df-b66c-6fb397c8b1e6-00be1999,e16d4380-0ce8-41df-b66c-6fb397c8b1e6-00be1d32,e16d4380-0ce8-41df-b66c-6fb397c8b1e6-00be1d42,d63ab7ee-1478-4487-b036-6b571a0db400-00be3ef3,04191b9a-7bfe-41f1-85a8-d19c6fd8aeec-00ccb2fd,5b1f8d7b-df55-4d9b-8003-109a079c94ec-00cf2f4f,5b1f8d7b-df55-4d9b-8003-109a079c94ec-00cf3635,5b1f8d7b-df55-4d9b-8003-109a079c94ec-00cf6735,3a96da01-9da1-4cd9-8a1e-4c4dc7bc6299-00cfa1dd,3a96da01-9da1-4cd9-8a1e-4c4dc7bc6299-00cfa2e0,9a1d608b-7696-481f-8519-515eace67658-00d05274,cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05be5,cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05c50,cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05c80,cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05ca7,cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05cd1,cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05cd2,cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05dd3,cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05e17,cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05e35,cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05e8d,967c83b4-24dd-460b-b4e6-ee3e45fcf90e-00d09a0c,fb499e44-c929-4851-b75e-17dafd5369a4-00d11815,ec1dd278-a813-40c3-a762-ab123ef081dc-00d4e3d7,593c4540-5871-4a3f-a910-818a539d9b6d-00d4eb3f,4628782b-1c1d-419c-bd8c-52c938b1f98f-00f9f44f,319aedcc-7a20-48f7-895d-83d7d3168472-010435b0,b6025b37-d7e5-4be4-8914-369dfead356a-0166c912",
+      "Description": "Select multiple elements from the Revit document.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "dc036940b9b4457baccb6db361c304b0",
+      "Name": "Copy value from Parameter Name ",
+      "Type": "string",
+      "Value": "",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    },
+    {
+      "Id": "b99e73f58f564ba4bd393323a0b86705",
+      "Name": "Paste value to Parameter Name",
+      "Type": "string",
+      "Value": "",
+      "Description": "Creates a string.",
+      "SelectedIndex": 0
+    }
+  ],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementsSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "fca405be-a31f-4cb7-ae24-471a54cc2c4c-0027b870",
+        "f21f9618-2739-476f-a3f7-87ffe30eb49f-00330432",
+        "e98b1eba-1e4e-4a43-ac51-772dea61dd95-00330c3e",
+        "38ab1d3c-0cab-4a31-9a76-10717dbce1ca-0033242c",
+        "ac1771cc-d184-4b4e-aa06-0ebaba2604f5-0033dec4",
+        "ac1771cc-d184-4b4e-aa06-0ebaba2604f5-0033f3db",
+        "992debdf-5b9e-4c54-a9db-4f41c49c21f5-0034143e",
+        "f89b9d3a-fb2e-4d07-b528-cda6c1e00fe1-0068f1b4",
+        "ef264f88-a99f-4dbf-bb51-bf84c2095c5f-00746dac",
+        "6b13d4ab-50d1-4f32-949a-2f7b4847743c-0075d0c7",
+        "edfcb085-c33d-41a2-a9ae-2d370211bf1e-00762568",
+        "c9011d22-b36e-4f7b-a822-75c59d3ea7d3-00764392",
+        "77742d49-b8be-46ef-87f0-db0efcbd317b-007689b6",
+        "77742d49-b8be-46ef-87f0-db0efcbd317b-00768ad7",
+        "23d801f8-3e24-43a5-902f-029df9074d9b-008defcd",
+        "637d96cf-47de-4393-bb71-8014d8d65edc-008e0fa2",
+        "12237307-fe50-454d-ba53-55784e0e449f-008e130d",
+        "a6a79441-397f-4d96-9e6e-5ffccfed39de-008e2467",
+        "85b52dfa-a7c2-4889-8d1d-a8d42c58bafe-008e724f",
+        "85b52dfa-a7c2-4889-8d1d-a8d42c58bafe-008e7a47",
+        "a75bc811-3551-47ea-b277-e605a0a1f351-008e7ecf",
+        "4d7b7b1a-3e32-45d0-a73f-c871e370f599-008e8d05",
+        "60b1a13f-38b0-4225-90bc-7b6a5ea86642-008e9339",
+        "faa48d19-b072-4530-b354-3f50230e1781-008ea277",
+        "975ca8c7-5f53-4d89-876a-d8a7c6870f88-008ea7f8",
+        "975ca8c7-5f53-4d89-876a-d8a7c6870f88-008ea869",
+        "1a541e07-93c3-4c79-98e4-8cbc149f94b4-008f3fbc",
+        "6e4e862b-6c83-4378-ba1c-641d0c1e0797-008f45b1",
+        "6e4e862b-6c83-4378-ba1c-641d0c1e0797-008f5bca",
+        "20eb859b-d6f3-4f42-b82b-e002a35697bd-008f6650",
+        "35740c5e-7813-4e62-93d3-05d754d6cd49-008f875b",
+        "02ce3870-bce1-4da3-ae0c-60de66a3c03b-008f92e7",
+        "e45314fd-da1c-42e1-8fda-1ac270b85f48-008f9911",
+        "e45314fd-da1c-42e1-8fda-1ac270b85f48-008fa0b2",
+        "a2917f5f-9680-4b91-95e5-2996a0f4998f-008fa6af",
+        "a2917f5f-9680-4b91-95e5-2996a0f4998f-008fac45",
+        "4a7c496b-4b7d-4294-a3b8-86222cabe523-0096904b",
+        "a162a1a1-6a11-4fa7-bc73-783a6ca054a3-009c4d75",
+        "ffd7f9bf-8f18-4c64-abcc-0c13593295cd-009cea90",
+        "ffd7f9bf-8f18-4c64-abcc-0c13593295cd-009cf108",
+        "ee72e406-b079-4360-91f1-9acc72264f2a-009ebd91",
+        "ee72e406-b079-4360-91f1-9acc72264f2a-009ebee7",
+        "ee72e406-b079-4360-91f1-9acc72264f2a-009ec122",
+        "ee72e406-b079-4360-91f1-9acc72264f2a-009edfaf",
+        "bef01017-bf76-4f81-be48-9007cfe5229b-00a02bdd",
+        "bef01017-bf76-4f81-be48-9007cfe5229b-00a02be6",
+        "97031673-7343-47c7-b80c-199d62f44fa8-00a02f97",
+        "97031673-7343-47c7-b80c-199d62f44fa8-00a030e0",
+        "97031673-7343-47c7-b80c-199d62f44fa8-00a03289",
+        "597e9c66-30c6-4f86-9fae-5faea9d33d0c-00a0669f",
+        "7c07acb8-f0fb-4da5-abaa-ae571c93210b-00a0bd2a",
+        "7c07acb8-f0fb-4da5-abaa-ae571c93210b-00a0bd2b",
+        "4481d1c3-0b8b-4a1f-9320-82b6ab13ce33-00a1bc26",
+        "fbb34a47-6d00-443b-b03c-26fda14d9811-00a4351d",
+        "82498700-2a5a-4094-a45f-7048b65b6cc6-00a4a5c0",
+        "82498700-2a5a-4094-a45f-7048b65b6cc6-00a4a5c1",
+        "82498700-2a5a-4094-a45f-7048b65b6cc6-00a4a5c2",
+        "a7854cca-f1c4-49ce-8a31-88aba4226c25-00b30e82",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43eed",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43f10",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43f31",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43f51",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43fb7",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43ff2",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43ff8",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b43fff",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44006",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4400d",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4400e",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44015",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44018",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4401d",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44026",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44030",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44031",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44043",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44048",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4404c",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4404d",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44076",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4407f",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44080",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44085",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44090",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44099",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44122",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44308",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b44324",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b4433b",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b445a4",
+        "c7a50e72-7b50-4ed2-9200-6f9965b7b0ab-00b445df",
+        "9c58b228-5367-4d7d-a6bc-7331ca1c746c-00b598ed",
+        "82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b493ca",
+        "82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b49426",
+        "82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b4943d",
+        "82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b4d244",
+        "82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b4d693",
+        "82a1e7b9-f77c-46ed-a7f0-1a15af7927c6-00b4d694",
+        "7bc332c0-2433-4ee8-84ea-aaebb2f40bab-00bcf82f",
+        "7bc332c0-2433-4ee8-84ea-aaebb2f40bab-00bcf94a",
+        "53f34797-09a8-46e4-89c4-75d5e067f7c6-00bdd2e6",
+        "0d9eaadf-1a09-44d5-9fd5-46f5e28e4829-00bde77d",
+        "efaaed5d-425e-4f05-8c9f-130bde6f1865-00bdf6f2",
+        "8940b2a3-5911-4301-9825-c35e5683f54b-00bdfc56",
+        "88971286-b992-4417-ab15-84ee3bd216a8-00bdbebe",
+        "e16d4380-0ce8-41df-b66c-6fb397c8b1e6-00be1911",
+        "e16d4380-0ce8-41df-b66c-6fb397c8b1e6-00be1999",
+        "e16d4380-0ce8-41df-b66c-6fb397c8b1e6-00be1d32",
+        "e16d4380-0ce8-41df-b66c-6fb397c8b1e6-00be1d42",
+        "d63ab7ee-1478-4487-b036-6b571a0db400-00be3ef3",
+        "04191b9a-7bfe-41f1-85a8-d19c6fd8aeec-00ccb2fd",
+        "5b1f8d7b-df55-4d9b-8003-109a079c94ec-00cf2f4f",
+        "5b1f8d7b-df55-4d9b-8003-109a079c94ec-00cf3635",
+        "5b1f8d7b-df55-4d9b-8003-109a079c94ec-00cf6735",
+        "3a96da01-9da1-4cd9-8a1e-4c4dc7bc6299-00cfa1dd",
+        "3a96da01-9da1-4cd9-8a1e-4c4dc7bc6299-00cfa2e0",
+        "9a1d608b-7696-481f-8519-515eace67658-00d05274",
+        "cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05be5",
+        "cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05c50",
+        "cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05c80",
+        "cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05ca7",
+        "cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05cd1",
+        "cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05cd2",
+        "cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05dd3",
+        "cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05e17",
+        "cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05e35",
+        "cc7dfcd7-4434-4a10-b80c-5191d2516cab-00d05e8d",
+        "967c83b4-24dd-460b-b4e6-ee3e45fcf90e-00d09a0c",
+        "fb499e44-c929-4851-b75e-17dafd5369a4-00d11815",
+        "ec1dd278-a813-40c3-a762-ab123ef081dc-00d4e3d7",
+        "593c4540-5871-4a3f-a910-818a539d9b6d-00d4eb3f",
+        "4628782b-1c1d-419c-bd8c-52c938b1f98f-00f9f44f",
+        "319aedcc-7a20-48f7-895d-83d7d3168472-010435b0",
+        "b6025b37-d7e5-4be4-8914-369dfead356a-0166c912"
+      ],
+      "Id": "07a04729561b4426bbaa96ff54b8f13a",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "69e47329efd246e489ce80091ef4b2ec",
+          "Name": "Elements",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.GetParameterValueByName@string",
+      "Id": "9827dc3a72f147308d26efe2763331f4",
+      "Inputs": [
+        {
+          "Id": "540210230b1749a98a919160ee24f297",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "9692fa8eeb564ce6bc66639e4064af9b",
+          "Name": "parameterName",
+          "Description": "The name of the parameter whose value you want to obtain.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "1eddab485e504a19b5697d9b692a1c3a",
+          "Name": "var[]..[]",
+          "Description": "var[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Get the value of one of the element's parameters.\n\nElement.GetParameterValueByName (parameterName: string): var[]..[]"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "",
+      "Id": "dc036940b9b4457baccb6db361c304b0",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "3640de74a6a243b29d79d4d33f4b9c3b",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Id": "67140394493c4bf2b0f8ae963b630cfd",
+      "Inputs": [
+        {
+          "Id": "cc1687976357406094661ef57127b5dd",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "368174eb6b0842948a43a71c94b86742",
+          "Name": "parameterName",
+          "Description": "The name of the parameter to set.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "1bab7bf02aec45c1a16c400ccf071bfc",
+          "Name": "value",
+          "Description": "The value.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "277317db7a3741f78654943d934edfbd",
+          "Name": "Element",
+          "Description": "Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set one of the element's parameters.\n\nElement.SetParameterByName (parameterName: string, value: var): Element"
+    },
+    {
+      "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+      "NodeType": "StringInputNode",
+      "InputValue": "",
+      "Id": "b99e73f58f564ba4bd393323a0b86705",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "1fa83b69e20b4811ad4fc14cdac3f5e9",
+          "Name": "",
+          "Description": "String",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Creates a string."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "69e47329efd246e489ce80091ef4b2ec",
+      "End": "540210230b1749a98a919160ee24f297",
+      "Id": "3bb9659813614aba89ce19006766b089"
+    },
+    {
+      "Start": "69e47329efd246e489ce80091ef4b2ec",
+      "End": "cc1687976357406094661ef57127b5dd",
+      "Id": "4540405fe83f4ebcbf496f85e76e237e"
+    },
+    {
+      "Start": "1eddab485e504a19b5697d9b692a1c3a",
+      "End": "1bab7bf02aec45c1a16c400ccf071bfc",
+      "Id": "d3d479c3358a4f09b3405fed9c82ea3a"
+    },
+    {
+      "Start": "3640de74a6a243b29d79d4d33f4b9c3b",
+      "End": "9692fa8eeb564ce6bc66639e4064af9b",
+      "Id": "1fe5282672994596b07dd74d9363f1a2"
+    },
+    {
+      "Start": "1fa83b69e20b4811ad4fc14cdac3f5e9",
+      "End": "368174eb6b0842948a43a71c94b86742",
+      "Id": "a591f00ceaa94fe0851fa15b5190a625"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "2.12",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "1.10",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.12.1.8246",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "ShowGeometry": true,
+        "Name": "Select Model Elements",
+        "Id": "07a04729561b4426bbaa96ff54b8f13a",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 93.5,
+        "Y": 145.0
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Element.GetParameterValueByName",
+        "Id": "9827dc3a72f147308d26efe2763331f4",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1530.3203968351936,
+        "Y": 200.37846463395923
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Copy value from Parameter Name ",
+        "Id": "dc036940b9b4457baccb6db361c304b0",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1078.878609912354,
+        "Y": 260.09401118485994
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Element.SetParameterByName",
+        "Id": "67140394493c4bf2b0f8ae963b630cfd",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 2164.524821360636,
+        "Y": 54.221899834358737
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Paste value to Parameter Name",
+        "Id": "b99e73f58f564ba4bd393323a0b86705",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1522.4886369149835,
+        "Y": 127.75465144635672
+      }
+    ],
+    "Annotations": [],
+    "X": 392.99103838971297,
+    "Y": 276.76172627377071,
+    "Zoom": 0.41115278622664564
+  }
+}

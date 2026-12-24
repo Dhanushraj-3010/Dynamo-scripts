@@ -1,0 +1,200 @@
+{
+  "Uuid": "7d2955cc-47a6-4c08-8f34-a4cec252abd5",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Copy the Guid value to Asset Identifier",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [
+    {
+      "Id": "2bc3448902d3463aa492b03febf49760",
+      "Name": "Categories",
+      "Type": "dropdownSelection",
+      "Value": "OST_StructConnections",
+      "Description": "All built-in categories.",
+      "SelectedIndex": 577
+    }
+  ],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "DSRevitNodesUI.Categories, DSRevitNodesUI",
+      "SelectedIndex": 577,
+      "SelectedString": "OST_StructConnections",
+      "NodeType": "ExtensionNode",
+      "Id": "2bc3448902d3463aa492b03febf49760",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "b39971b890814154a4d02c0aea277a78",
+          "Name": "Category",
+          "Description": "The selected Category.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "All built-in categories."
+    },
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "NodeType": "PythonScriptNode",
+      "Code": "import clr\r\nimport System\r\nfrom System import Guid\r\n\r\nclr.AddReference(\"RevitServices\")\r\nfrom RevitServices.Persistence import DocumentManager\r\nfrom RevitServices.Transactions import TransactionManager\r\n\r\nclr.AddReference(\"RevitNodes\")\r\nimport Revit\r\nclr.ImportExtensions(Revit.Elements)\r\n\r\ndoc = DocumentManager.Instance.CurrentDBDocument\r\n\r\nelements = IN[0]\r\n\r\n# Ensure list\r\nif not isinstance(elements, list):\r\n    elements = [elements]\r\n\r\n# 🔑 Unwrap Dynamo elements to Revit API elements\r\nelements = [UnwrapElement(e) for e in elements]\r\n\r\nparam_name = \"COBie.Component.AssetIdentifier\"\r\n\r\nTransactionManager.Instance.EnsureInTransaction(doc)\r\n\r\nresults = []\r\n\r\nfor el in elements:\r\n    param = el.LookupParameter(param_name)\r\n    if param and not param.IsReadOnly:\r\n        guid_value = Guid.NewGuid().ToString()\r\n        param.Set(guid_value)\r\n        results.append({\r\n            \"ElementId\": el.Id.IntegerValue,\r\n            \"GUID\": guid_value,\r\n            \"Status\": \"Written\"\r\n        })\r\n    else:\r\n        results.append({\r\n            \"ElementId\": el.Id.IntegerValue,\r\n            \"GUID\": None,\r\n            \"Status\": \"Parameter Missing or ReadOnly\"\r\n        })\r\n\r\nTransactionManager.Instance.TransactionTaskDone()\r\n\r\nOUT = results\r\n",
+      "Engine": "IronPython2",
+      "VariableInputPorts": true,
+      "Id": "15f8a33790184d65b48f553074544a96",
+      "Inputs": [
+        {
+          "Id": "9b04255c258c48669f2e33ade89d4015",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "6e9c1473a4e04b72a84124c6f83026d0",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.ElementsOfCategory, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "Id": "cc85fbf3ead34e6daac7a6109680798e",
+      "Inputs": [
+        {
+          "Id": "d633cebc68ca4d70b650390f93524276",
+          "Name": "Category",
+          "Description": "The Category",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "d970962e12b34fd19a8de00b60381736",
+          "Name": "Elements",
+          "Description": "An element type.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Get all elements of the specified category from the model."
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "b39971b890814154a4d02c0aea277a78",
+      "End": "d633cebc68ca4d70b650390f93524276",
+      "Id": "7150ac3219d9403aaf8092308f601143"
+    },
+    {
+      "Start": "d970962e12b34fd19a8de00b60381736",
+      "End": "9b04255c258c48669f2e33ade89d4015",
+      "Id": "e6820770267047fab6a09194e23cb70d"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "2.12",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "1.10",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.12.1.8246",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "NodeViews": [
+      {
+        "ShowGeometry": true,
+        "Name": "Categories",
+        "Id": "2bc3448902d3463aa492b03febf49760",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 305.5,
+        "Y": 225.0
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "Python Script",
+        "Id": "15f8a33790184d65b48f553074544a96",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 904.27945777851721,
+        "Y": 268.76216223133679
+      },
+      {
+        "ShowGeometry": true,
+        "Name": "All Elements of Category",
+        "Id": "cc85fbf3ead34e6daac7a6109680798e",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 650.779995265,
+        "Y": 261.23026816736308
+      }
+    ],
+    "Annotations": [],
+    "X": -209.0,
+    "Y": -50.0,
+    "Zoom": 0.97676875
+  }
+}
